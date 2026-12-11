@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nobody Home — A Wordless Cartoon Short</title>
+  <meta name="description" content="A wordless mid-century cartoon about a harried little painter, a polite talking cardboard box, and the mountain waiting just down the road.">
+  <meta name="author" content="Derek Bredensteiner">
+  <meta name="theme-color" content="#386476">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nobody Home — A Wordless Cartoon Short">
+  <meta property="og:description" content="A DePatie–Freleng × NFB Canada wordless cartoon about a man, a talking box, and the mountain he doesn't see yet.">
+  <meta property="og:image" content="https://derekbreden.github.io/nobody-home/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="" width="30" height="30">
+        <span>NOBODY HOME</span>
+      </a>
+      <nav class="site-nav" aria-label="Studio departments">
+        <a href="#screening">Watch Film</a>
+        <a href="#grawlix-lab">Grawlix Lab</a>
+        <a href="#storyboard">Storyboard</a>
+        <a href="#art-director">Art Director</a>
+        <a href="#writers-room">Writers' Room</a>
+        <a href="#hot-seat">Hot Seat</a>
+        <a class="nav-pill" href="https://github.com/derekbreden/nobody-home">GitHub Repo &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Screening Room -->
+    <section class="hero" id="screening">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">A WORDLESS MID-CENTURY CARTOON SHORT · 1080P · 24 FPS · 1:42</p>
+            <h1>Nobody Home</h1>
+            <p class="hero-lead">
+              A harried little painter trips over a cardboard box, mumbles an apology, and hears it answer back. Convinced a polite miniature neighbor lives inside, he tears it open—only to discover what really happens when a cardboard box finally stops talking.
+            </p>
+          </div>
+          <div class="hero-badges">
+            <span class="badge">Zero English Dialogue</span>
+            <span class="badge">8 fps Boiling Ink</span>
+            <span class="badge">DePatie–Freleng × NFB</span>
+          </div>
+        </div>
+
+        <div class="screening-frame">
+          <div class="video-wrap">
+            <video id="film-video" controls playsinline preload="metadata" poster="assets/poster.jpg">
+              <source src="assets/nobody-home.mp4" type="video/mp4">
+              Your browser cannot play HTML5 MP4 video — <a href="assets/nobody-home.mp4">download Nobody Home (1080p MP4)</a>.
+            </video>
+          </div>
+          <div class="chapter-bar" aria-label="Jump to scene">
+            <span class="chapter-label">Scenes</span>
+            <button type="button" class="chapter-btn active" data-time="0"><span>0:00</span>Title Card</button>
+            <button type="button" class="chapter-btn" data-time="3.5"><span>0:03</span>The Trip</button>
+            <button type="button" class="chapter-btn" data-time="14.2"><span>0:14</span>Double-Take</button>
+            <button type="button" class="chapter-btn" data-time="22.8"><span>0:22</span>Somebody's In There!</button>
+            <button type="button" class="chapter-btn" data-time="36.2"><span>0:36</span>Runaway Politeness</button>
+            <button type="button" class="chapter-btn" data-time="50.0"><span>0:50</span>Nobody Home</button>
+            <button type="button" class="chapter-btn" data-time="69.2"><span>1:09</span>Quiet Relief</button>
+            <button type="button" class="chapter-btn" data-time="81.0"><span>1:21</span>The Mountain Ahead</button>
+          </div>
+        </div>
+
+        <div class="screening-meta">
+          <span>Rendered deterministically at 1920×1080 (24 fps, bt709) · Broadcast mastered to &minus;16.0 LUFS · Sound on recommended</span>
+          <div class="action-links">
+            <a class="btn btn-primary" href="assets/nobody-home.mp4" download="nobody-home-1080p.mp4">Download 1080p MP4</a>
+            <a class="btn btn-secondary" href="https://github.com/derekbreden/nobody-home">Browse Studio Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Grawlix Lab -->
+    <section class="studio-section" id="grawlix-lab">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">VISUAL SPEECH GRAMMAR</p>
+            <h2>Two Dialects of Grawlix</h2>
+            <p class="section-sub">
+              The film never speaks a word of English. Instead, the entire premise plays out in typography: Arthur speaks in messy, boiling hand-drawn brush grawlix, while the box pauses on a rigid <code>• • •</code> pill and streams clinical monospace lists with a blinking cursor. Try typing a phrase below.
+            </p>
+          </div>
+        </div>
+
+        <div class="grawlix-lab">
+          <div class="preset-row">
+            <button type="button" class="preset-chip" data-text="Oops, pardon me!">Oops, pardon me!</button>
+            <button type="button" class="preset-chip" data-text="Hello? Anybody in there?">Hello? Anybody in there?</button>
+            <button type="button" class="preset-chip" data-text="Whistle ♪">Whistle ♪</button>
+            <button type="button" class="preset-chip" data-text="Whoa, slow down!">Whoa, slow down!</button>
+          </div>
+          <div class="lab-controls">
+            <input id="grawlix-input" class="lab-input" type="text" value="Hello? Anybody in there?" aria-label="Say something to the box">
+            <button id="grawlix-run" class="btn btn-primary" type="button">Speak to the Box</button>
+          </div>
+          <div class="dialect-grid">
+            <div class="dialect-pane">
+              <h3>Dialect A · Arthur (Boiling Hand-Ink)</h3>
+              <div id="human-out" class="human-bubble-demo">~&amp;* ♪ ?</div>
+              <small>Brief, slightly tilted, organic brush strokes—human emotion in 5–7 characters.</small>
+            </div>
+            <div class="dialect-pane">
+              <h3>Dialect B · The Box (Un-Boiling UI Card)</h3>
+              <div id="box-out" class="box-card-demo"></div>
+              <small>Rigid non-boiling card, <code>• • •</code> thinking pulse, sycophantic icon parroting, token streaming &amp; <code>▌</code> cursor.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storyboard -->
+    <section class="studio-section" id="storyboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NINE-SCENE VISUAL ARC</p>
+            <h2>Storyboard Contact Sheet</h2>
+            <p class="section-sub">
+              Generated directly from the deterministic 24 fps animation engine—from the spoiler-free title card and mid-stride freeze to the ceramic bubble shatter and the infinite mountain pull-back. Click any plate to inspect full-size.
+            </p>
+          </div>
+        </div>
+
+        <figure class="plate-figure">
+          <img src="assets/storyboard.png" alt="Nine-panel storyboard contact sheet for Nobody Home showing Title Card, Trip, Owl Double-Take, Armchair Thought Cloud, Cap-Squish Frame-Bonk, Exposed LLM Apology, Red-Plug Unplug Shatter, Slumped Heartbreak, and Himalayan Mountain of Boxes.">
+          <figcaption>
+            <span><strong>9 Key Beats</strong> · 2,448 frames · 102.0s runtime</span>
+            <span>Click image to zoom</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Art Director's Desk -->
+    <section class="studio-section" id="art-director">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE ART DIRECTOR'S DESK</p>
+            <h2>Model Sheet &amp; Grawlix Grammar</h2>
+            <p class="section-sub">
+              Every character silhouette, folded paper painter's cap (a loving nod to Hawley Pratt's <em>The Pink Phink</em>), corrugated box flap, and cold 3×3 neural matrix wafer is rendered programmatically from the exact same canvas modules that produce the film.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <figure class="plate-figure">
+            <img src="assets/model-sheet.png" alt="Character and Prop Model Sheet for Arthur in 6 poses, closed and splayed Hero Box, and 2.3x close-up of the interior 3x3 wafer, split-flap drum, and red lightning power plug.">
+            <figcaption>
+              <span><strong>Character &amp; Prop Model Sheet</strong> · Arthur, Hero Box &amp; Interior Engine</span>
+              <a href="https://github.com/derekbreden/nobody-home/blob/main/art-director/02-character-model-sheet.md">Read Spec &rarr;</a>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-figure">
+            <img src="assets/grawlix-chart.png" alt="Grawlix Dialects and Emanata Grammar chart comparing Arthur's boiling hand-ink speech bubbles against the box's rigid UI cards and classic cartoon flourishes.">
+            <figcaption>
+              <span><strong>Grawlix &amp; Emanata Legend</strong> · Boiling Ink vs. Rigid UI Cards</span>
+              <a href="https://github.com/derekbreden/nobody-home/blob/main/art-director/03-grawlix-and-emanata.md">Read Spec &rarr;</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="doc-links">
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/art-director/01-art-bible.md">01-art-bible.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/art-director/02-character-model-sheet.md">02-character-model-sheet.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/art-director/03-grawlix-and-emanata.md">03-grawlix-and-emanata.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/art-director/04-color-and-camera-script.md">04-color-and-camera-script.md</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writers' Room -->
+    <section class="studio-section" id="writers-room">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE WRITERS' ROOM</p>
+            <h2>Lineage, Story Lock &amp; Table-Read Revisions</h2>
+            <p class="section-sub">
+              Draft 1 went through a blank-slate Writers' Room table read before a single line of animation code was written, uncovering 9 blocking mute-test and timing bugs and inspiring 4 visual punch-ups.
+            </p>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <h3>The Half-Remembered Lineage</h3>
+            <p>
+              Derek's dream blended two golden-age studios: <strong>DePatie–Freleng's "Little Man"</strong> (the harried big-nosed painter from 1964's <em>The Pink Phink</em>) and the <strong>National Film Board of Canada</strong> (Cordell Barker's <em>The Cat Came Back</em>, Richard Condie's <em>The Big Snit</em>) with 8 fps boiling ink on warm paper.
+            </p>
+          </div>
+          <div class="card">
+            <h3>9 Blocking Cuts Solved Early</h3>
+            <ul>
+              <li><span class="tag-fixed">FIXED</span>Cut the title-card <code>• • •</code> spoiler so the box starts completely ordinary.</li>
+              <li><span class="tag-fixed">FIXED</span>Locked unbroken left/right geography: Arthur vaults <em>over</em> the box onto its right side.</li>
+              <li><span class="tag-fixed">FIXED</span>Reordered wall-tearing so Arthur rips the sides in desperate hope of finding his friend <em>before</em> unplugging the apologetic wafer.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>4 Visual Punch-Ups Added</h3>
+            <ul>
+              <li><strong>Frame-Bonk Scrollbar:</strong> The numbered wall slams the top edge of the 1080p frame.</li>
+              <li><strong>Cap-Squish:</strong> Bubble #2 physically presses his paper cap down.</li>
+              <li><strong>Sky-Sweep Silence:</strong> Eyes sweep across empty bubble-free paper before smiling.</li>
+              <li><strong>Whistle Stadium Wave:</strong> One stray <code>♪</code> awakens the entire mountain.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="doc-links">
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/writers-room/01-seed-and-lineage.md">01-seed-and-lineage.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/writers-room/02-beat-sheet.md">02-beat-sheet.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/writers-room/03-exposure-sheet.md">03-exposure-sheet.md</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/writers-room/04-table-read-notes.md">04-table-read-notes.md</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art Director's Hot Seat -->
+    <section class="studio-section" id="hot-seat">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE ART DIRECTOR'S HOT SEAT</p>
+            <h2>Pass 1 Rejected &rarr; Pass 2 Proven by Visual Diffs</h2>
+            <p class="section-sub">
+              Pass-1 rendered stills went into a ruthless blank-slate pixel audit that issued a <strong>DO NOT SHIP</strong> verdict with 14 blocking defects. Below are two real <code>visual-proof</code> before/after heat-diffs proving the fixes landed across every pixel.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <figure class="plate-figure">
+            <img src="assets/hot-seat-diff-unplug.png" alt="Visual-proof before and after diff of the Unplug scene showing fixes to Arthur's sleeve, kneeling rear leg, yanked red plug, and Voronoi shattered speech bubble shards.">
+            <figcaption>
+              <span><span class="tag-blocking">PASS 1</span>Armless coat bell, pipe-cleaner leg, levitating plug &amp; 6×3 tile grid &rarr; <span class="tag-fixed">PASS 2</span>Solid sleeves, grounded knee, gripped red plug &amp; ink-bearing ceramic shards</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate-figure">
+            <img src="assets/hot-seat-diff-mountain.png" alt="Visual-proof before and after diff of the Mountain finale showing removal of the top cream stripe, deeper celadon sky value hierarchy, infinite top-right mountain bleed, and thinned depth-scaled bubbles.">
+            <figcaption>
+              <span><span class="tag-blocking">PASS 1</span>Top cream cutoff band, washed-out sky &amp; Costco pallet cutoff &rarr; <span class="tag-fixed">PASS 2</span>Full-bleed UPA value ladder, 4 infinite atmospheric strata &amp; clean runway for Arthur</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="doc-links">
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/art-director/05-hot-seat-reviews.md">Read Full Hot Seat Audit &rarr;</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/blob/main/sound-stage/foley-notes.md">Sound Stage &amp; Foley Notes</a>
+          <a class="doc-pill" href="https://github.com/derekbreden/nobody-home/tree/main/animation">Animation Engine Source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Nobody Home</strong> · Concept by Derek Bredensteiner · Open-source code (MIT) &amp; film/art (CC-BY-4.0)</div>
+      <div><a href="https://github.com/derekbreden/nobody-home">github.com/derekbreden/nobody-home</a></div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size studio plate preview">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

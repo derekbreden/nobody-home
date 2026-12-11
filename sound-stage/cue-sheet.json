@@ -1,0 +1,109 @@
+{
+  "sampleRate": 48000,
+  "duration": 102.0,
+  "targetLufs": -16.0,
+  "maxTruePeakDb": -1.75,
+  "elevenlabsSfx": [
+    {
+      "id": "grunt_angry",
+      "prompt": "Short comical grumpy cartoon middle-aged man spluttering irritated gibberish grumble mumble, non-verbal, no English words, dry studio microphone, clean isolated voice",
+      "duration": 1.6,
+      "influence": 0.55
+    },
+    {
+      "id": "mumble_apology",
+      "prompt": "Soft sheepish awkward male apologetic throat clear and quiet polite non-verbal mumble, gentle cartoon human murmur, no words, close dry studio voice",
+      "duration": 1.2,
+      "influence": 0.55
+    },
+    {
+      "id": "mumble_puzzled",
+      "prompt": "Short curious puzzled middle-aged man soft questioning hmm sound with rising pitch, cartoon non-verbal voice, dry intimate studio recording",
+      "duration": 1.0,
+      "influence": 0.55
+    },
+    {
+      "id": "mumble_warm",
+      "prompt": "Warm friendly cheerful short male non-verbal greeting chuckle murmur, gentle happy cartoon voice, no words, dry close studio recording",
+      "duration": 1.3,
+      "influence": 0.55
+    },
+    {
+      "id": "grunt_interrupt",
+      "prompt": "Brief polite startled male non-verbal stammer uh-hm interruption sound, lighthearted cartoon voice, no words, dry studio recording",
+      "duration": 0.9,
+      "influence": 0.55
+    },
+    {
+      "id": "sigh_deep",
+      "prompt": "Long tender deeply disappointed weary gentle male exhale sigh, honest poignant human breath, close dry studio microphone, no background noise",
+      "duration": 1.8,
+      "influence": 0.55
+    },
+    {
+      "id": "chuckle_relief",
+      "prompt": "Short quiet wry relieved amused male hmph soft nasal chuckle, understated dry humor, close studio voice",
+      "duration": 0.8,
+      "influence": 0.55
+    },
+    {
+      "id": "cardboard_thunk",
+      "prompt": "Hollow empty corrugated cardboard shipping box bumped and sliding briefly across a matte floor, crisp dry studio foley",
+      "duration": 1.1,
+      "influence": 0.55
+    },
+    {
+      "id": "cardboard_knock",
+      "prompt": "Two gentle polite knuckle knocks on a hollow closed corrugated cardboard box, crisp dry intimate studio foley",
+      "duration": 1.0,
+      "influence": 0.60
+    },
+    {
+      "id": "tape_rip",
+      "prompt": "Crisp brown kraft packing tape being peeled and ripped cleanly off a corrugated cardboard box in one quick pull, dry studio foley",
+      "duration": 1.2,
+      "influence": 0.60
+    },
+    {
+      "id": "cardboard_rip",
+      "prompt": "Single sharp clean rip tearing a thick corrugated cardboard box flap open, crisp dry studio foley",
+      "duration": 0.9,
+      "influence": 0.60
+    },
+    {
+      "id": "plug_yank",
+      "prompt": "Crisp physical electrical power plug yanked sharply out of a socket with a tiny dry snap pop, clean studio foley",
+      "duration": 0.7,
+      "influence": 0.60
+    },
+    {
+      "id": "chalk_crumble",
+      "prompt": "Delicate brittle dry chalk and thin ceramic pieces cracking and tumbling gently onto thick paper, crisp subtle foley",
+      "duration": 1.6,
+      "influence": 0.55
+    },
+    {
+      "id": "palm_brush",
+      "prompt": "Two brisk dry human hands brushing dust off palms lightly twice, crisp intimate dry studio foley",
+      "duration": 0.9,
+      "influence": 0.60
+    }
+  ],
+  "elevenlabsMusic": [
+    {
+      "id": "score_stroll",
+      "durationMs": 20000,
+      "prompt": "Playful 1960s Pink Panther inspired acoustic chamber jazz stroll in C minor at 108 BPM, sneaky plucked upright pizzicato double bass walking line, cheeky dry wooden clarinet melody, subtle soft jazz brush snare, whimsical NFB animated short film score, dry intimate studio recording, instrumental only, no vocals, no sax loud solos, no brass fanfare"
+    },
+    {
+      "id": "score_curious",
+      "durationMs": 32000,
+      "prompt": "Whimsical 1960s mid-century cartoon acoustic chamber jazz in C minor and Eb major at 112 BPM, light tiptoeing pizzicato upright bass, curious playful wooden clarinet and warm bassoon interplay, gentle wooden marimba accents, rising cheeky comic energy for an animated short film, dry intimate acoustic studio, instrumental only, no vocals"
+    },
+    {
+      "id": "score_finale",
+      "durationMs": 22000,
+      "prompt": "Playful cheeky 1960s Pink Panther style acoustic chamber jazz stroll in C minor at 108 BPM starting light with plucked upright bass and dry clarinet then playfully building theatrical suspense with warm muted trombone and bassoon swell for a grand comedic reveal in a classic cartoon, dry acoustic studio, instrumental only, no vocals"
+    }
+  ]
+}
