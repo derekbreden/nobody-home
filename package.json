@@ -1,0 +1,16 @@
+{
+  "name": "the-other-half",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "description": "A little film about finishing each other's sentences.",
+  "scripts": {
+    "frame": "node animation/render.js frame",
+    "film": "python3 animation/build_film.py",
+    "press": "node animation/render.js press && node animation/render.js flipbook && node animation/render.js boards",
+    "audit": "node animation/render.js audit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80"
+  }
+}
