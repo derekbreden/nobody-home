@@ -22,7 +22,7 @@ Nothing from Attempt 1 in this repository is sacred. Treat this as a clean slate
 
 ## Deliverable & Craft Benches
 
-- **Deliverable:** GitHub Pages landing page at `https://derekbreden.github.io/nobody-home/` (published from `main:/docs`) where Derek can watch the finished cartoon video.
+- **Deliverable:** Landing page at `https://nobody-home.derekbreden.com/` where Derek can watch the finished cartoon video. Derek's own servers serve it from `main:/docs`; `docs/CNAME` makes GitHub Pages forward old `derekbreden.github.io/nobody-home/` links there, so keep that file.
 - **Mounted craft benches (`.agents/craft.json`):** `visual-proof`, `audio-post`.
 - **Attempt 1 artifacts currently in the repo (nothing sacred — inspect, reuse, or replace freely):** `writers-room/`, `art-director/`, `sound-stage/`, `animation/`, `docs/`.
 
