@@ -1,6 +1,6 @@
 # The man who drew the man
 
-**The board gives away the ending.** [Watch the short first.](https://derekbreden.github.io/nobody-home/)
+**The board gives away the ending.** [Watch the short first.](https://nobody-home.derekbreden.com/)
 
 [![Sixteen frames, from the unfortunate step to the view from a very long way off.](board.jpg)](board.jpg)
 

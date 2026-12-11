@@ -2,7 +2,7 @@
 
 [![Three rows of drawings. A hat in flight, a paper catch and the last sheet riding a sigh.](contacts.jpg)](contacts.jpg)
 
-[Play these three passages with sound or step through the drawings.](https://derekbreden.github.io/nobody-home/#flipbook)
+[Play these three passages with sound or step through the drawings.](https://nobody-home.derekbreden.com/#flipbook)
 
 ## A little man with a very long profile
 

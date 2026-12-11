@@ -1,8 +1,8 @@
 # In Good Hands
 
-[![A man with a blue pencil, a cardboard carton and a rather large question mark. Play In Good Hands.](docs/assets/in-good-hands.jpg)](https://derekbreden.github.io/nobody-home/)
+[![A man with a blue pencil, a cardboard carton and a rather large question mark. Play In Good Hands.](docs/assets/in-good-hands.jpg)](https://nobody-home.derekbreden.com/)
 
-**[Watch the film](https://derekbreden.github.io/nobody-home/)** · [Step through three scenes with sound](https://derekbreden.github.io/nobody-home/#flipbook) · [Download the MP4](https://derekbreden.github.io/nobody-home/assets/in-good-hands.mp4)
+**[Watch the film](https://nobody-home.derekbreden.com/)** · [Step through three scenes with sound](https://nobody-home.derekbreden.com/#flipbook) · [Download the MP4](https://nobody-home.derekbreden.com/assets/in-good-hands.mp4)
 
 A man trips over a box. They both apologize.
 
@@ -16,7 +16,7 @@ A 72-second wordless cartoon from an idea by Derek Bredensteiner. Made with Code
 | [Art director’s hot seat](art-director/) | The hat, the catch and the sheet that gets the last word. |
 | [Sound stage](sound-stage/) | The sound of a body landing and the sound of a piece of paper landing. |
 | [Animation](animation/) | Character drawings, timed poses, camera moves, props and the frame renderer. |
-| [Screening room](docs/) | GitHub Pages publishes this directory from the main branch. |
+| [Screening room](docs/) | The published site, served from the main branch at [nobody-home.derekbreden.com](https://nobody-home.derekbreden.com/). |
 
 ## Make a print
 
@@ -34,6 +34,6 @@ Use `npm run frame -- 6.125 22.75 39.5` to print individual frames by time in se
 
 For local playback, run `python3 -m http.server 8000 --directory docs` and open [the screening page](http://localhost:8000/).
 
-The earlier short [The Other Half](https://derekbreden.github.io/nobody-home/assets/the-other-half.mp4) and [its complete production](https://github.com/derekbreden/nobody-home/tree/2239735e05ed990a35584928dfa8bbc6db23957a) are available separately.
+The earlier short [The Other Half](https://nobody-home.derekbreden.com/assets/the-other-half.mp4) and [its complete production](https://github.com/derekbreden/nobody-home/tree/2239735e05ed990a35584928dfa8bbc6db23957a) are available separately.
 
 The [license](LICENSE) covers the code under MIT and the story, artwork and film under CC BY 4.0.

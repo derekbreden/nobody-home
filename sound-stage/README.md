@@ -1,6 +1,6 @@
 # What lands in his hands?
 
-In [*In Good Hands*](https://derekbreden.github.io/nobody-home/), listen for the difference between two landings. At **6.38 seconds**, a pair of shoes hits the street in quick succession, with a low thud underneath. At **39.42 seconds**, all that arrives is the dry flutter of paper. The band has packed up for the catch.
+In [*In Good Hands*](https://nobody-home.derekbreden.com/), listen for the difference between two landings. At **6.38 seconds**, a pair of shoes hits the street in quick succession, with a low thud underneath. At **39.42 seconds**, all that arrives is the dry flutter of paper. The band has packed up for the catch.
 
 | Time | What to listen for |
 | --- | --- |
