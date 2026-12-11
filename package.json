@@ -1,9 +1,9 @@
 {
-  "name": "the-other-half",
-  "version": "2.0.0",
+  "name": "in-good-hands",
+  "version": "3.0.0",
   "type": "module",
   "private": true,
-  "description": "A little film about finishing each other's sentences.",
+  "description": "A wordless cartoon about a very successful rescue on paper.",
   "scripts": {
     "frame": "node animation/render.js frame",
     "film": "python3 animation/build_film.py",

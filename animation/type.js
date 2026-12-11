@@ -1,78 +1,55 @@
-import {
-  at,
-  c,
-  end,
-  path,
-  line,
-  oval,
-  star,
-  seg,
-  ticks,
-  PI,
-  K,
-  O,
-  W,
-  Y,
-  R,
-  unit,
-  clamp,
-  sin,
-  cos,
-  ramp,
-} from './ink.js'
-import { cookie } from './props.js'
+import { K, O, W, B, R, c, path, at, end, line, sin, cos, clamp } from './ink.js'
+import { pop } from './motion.js'
 
-const letters = {
-  T: 'M0 0L88 1 87 27 59 26 61 115 27 115 28 26 0 28Z',
-  H: 'M0 0L30 0 31 42 57 41 56 0 89 0 88 115 57 115 57 68 32 69 33 115 0 115Z',
-  E: 'M1 0L77 0 77 25 32 26 32 44 68 44 67 67 32 68 32 89 78 88 78 115 0 115Z',
-  O: 'M46 -3C80 -4 95 13 95 55C95 99 78 119 46 118C12 118 -1 96 0 55C1 14 14 -3 46 -3Z M47 23C36 23 32 30 32 56C31 84 37 92 47 92C60 92 62 81 62 56C62 33 60 23 47 23Z',
-  R: 'M1 0L47 0C77 0 88 13 88 35Q88 58 69 65L95 115 58 115 40 73 32 73 33 115 0 115Z M32 23L32 49H42C61 49 60 23 45 23Z',
-  A: 'M-1 115L25 0 69 0 97 115 63 115 59 94 34 94 30 115Z M37 69L55 69 46 24Z',
-  L: 'M1 0L34 0 32 88 78 87 77 115 0 115Z',
-  F: 'M0 0L79 0 79 26 32 26 32 46 70 46 69 72 31 72 32 115 0 115Z',
+// Cut-paper letterforms. The uneven counters keep their centres in a whip-pan.
+const caps = {
+  I: [45, 'M3 0L43 2 42 17 33 17 36 85 46 84 46 100 2 101 0 87 11 86 10 17 2 17Z'],
+  N: [78, 'M0 100L4 -4 25 -3 55 60 50 1 76 -2 74 97 53 103 22 44 26 101Z'],
+  G: [
+    85,
+    'M80 28L55 33Q54 16 43 17C17 17 19 86 44 84Q62 85 60 60L42 63 41 44 82 41Q93 103 41 103C-14 105 -11 -3 44 -3Q75 -3 80 28Z',
+  ],
+  O: [80, 'M44 -2C98 -2 88 104 40 103C-16 101 -9 0 44 -2ZM43 17C21 18 21 86 39 84C56 85 64 16 43 17Z'],
+  D: [79, 'M0 1Q80 -13 78 46Q80 109 4 101ZM27 20L28 82Q54 81 53 46Q53 19 27 20Z'],
+  H: [77, 'M0 -1L26 1 25 38 52 34 50 -1 77 -3 75 101 49 99 50 57 25 59 29 100 5 102Z'],
+  A: [88, 'M0 103L22 1 57 -4 88 98 59 102 54 81 29 82 25 102ZM31 61L48 60 38 21Z'],
+  S: [
+    75,
+    'M71 24L48 30Q48 14 35 17Q14 25 44 39C98 57 72 108 34 103Q5 104 0 77L24 70Q31 94 46 80Q55 68 30 59C-22 38 8 -7 43 -3Q64 -3 71 24Z',
+  ],
 }
-function row(word, x, y, s, col, p) {
-  at(x, y, -0.046, s)
-  let i = 0
-  for (const a of word) {
-    const w = { O: 95, T: 88, H: 89, E: 78, R: 95, A: 97, L: 78, F: 79 }[a]
-    const n = clamp(p - i * 0.047)
-    const k = n === 1 ? 1 : n < 0.72 ? 1.09 * ramp(n, 0, 0.72) : 1 + 0.09 * (1 - ramp(n, 0.72, 1))
-    if (k > 0) {
-      at(w * 0.5, 58 + 4 * sin(i * 41 + word.length), 0.039 * sin(37 * i + 1), k)
-      c.translate(-w * 0.5, -58)
-      at(4, 6)
-      path(letters[a], K)
+function word(s, x, y, size, color, f) {
+  at(x, y, -0.046, size)
+  for (const [j, l] of Array.from(s).entries()) {
+    const [w, p] = caps[l],
+      k = pop(f - j * 0.7, 0, 3000)
+    if (k) {
+      at(w / 2, 55 + 4 * sin(24 * j + s.length), 0.058 * sin(j * 37 + s.length * 2), k)
+      c.translate(-w / 2, -52)
+      at(2.6, 3.1)
+      path(p, K)
       end()
-      path(letters[a], col, K, 2.4)
+      path(p, color)
       end()
     }
-    c.translate(w + 9, 0)
-    i++
+    c.translate(w + 5, 0)
   }
   end()
 }
-
-export function title(x, y, size = 1, t = 3) {
-  at(x, y, 0, size)
-  row('THE', 115, 0, 0.69, O, unit(t, 0.02, 0.45) * 1.2)
-  row('OTHER', 0, 99, 1, R, unit(t, 0.23, 0.67) * 1.24)
-  row('HALF', 24, 236, 1.18, Y, unit(t, 0.48, 0.93) * 1.2)
-  if (t > 0.77) {
-    const k = ramp(t, 0.77, 1.11)
-    for (const [u, v, f] of [
-      [62, 54, -1],
-      [407, 36, 1],
-    ]) {
-      at(u, v, 0, f * k, k)
-      path('M-4 -10L29 -32L37 -21Z M3 0L54 -6L55 6Z M-3 8L36 16L32 28Z', R)
-      end()
-    }
+export function title(x, y, scale, f = 44) {
+  at(x, y, -0.045, scale)
+  word('IN', 173, -9, 0.73, K, f)
+  word('GOOD', 4, 86, 1.37, B, f - 9)
+  word('HANDS', 0, 248, 1.21, O, f - 18)
+  for (const sign of [-1, 1]) {
+    const t = pop(f, 1, 3000)
+    if (!t) continue
+    at(219 + sign * 69, 23, 0, sign * t, t)
+    path('M0 -5L65 -30 52 -11ZM6 8L45 10 42 18Z', R)
+    end()
   }
   end()
 }
-
 const glyphs = {
   '?': 'M-13 -12C-15 -32 16 -31 15 -12Q15 -3 5 1Q-2 4 -1 10M-1 21L-1 22',
   '!': 'M0 -25L0 9 M0 20L0 22',
@@ -91,54 +68,22 @@ export function glyph(a, x, y, size = 1, angle = 0, col = K) {
   end()
 }
 
-export function say(x, y, tipX, tipY, words, p, box = false, s = 1, angle = 0) {
-  if (p <= 0) return
-  const scale = s * (1 + 0.08 * sin(PI * p)) * p,
-    w = words.length * 21 + 23
-  at(x, y, angle, scale)
-  if (p > 0.15) {
-    const dx = tipX - x,
-      dy = tipY - y
-    const u = (dx * cos(angle) + dy * sin(angle)) / s,
-      v = (dy * cos(angle) - dx * sin(angle)) / s
-    const z = clamp(u * 0.6, -w * 0.55, w * 0.55)
-    const fill = box ? K : W
-    const d = `M${-w} -2 Q${-w - 2} -50 -4 -47 Q${w + 6} -53 ${w} 0 Q${w + 3} 43 ${z + 13} 43 L${u} ${v} L${z - 15} 43 Q${-w - 3} 39 ${-w} -2Z`
-    path(d, fill, K, 3.7)
-    for (let i = 0; i < words.length; i++) {
-      glyph(
-        words[i],
-        (i - (words.length - 1) / 2) * 41,
-        -2,
-        words[i] === '.' ? 0.87 : 1,
-        box ? 0 : 0.14 * sin(31 + i * 5),
-        box ? O : K,
-      )
-    }
+export function talk(f, a, b, x, y, u, v, s, box = false, k = 1, theta = 0) {
+  const z = pop(f, a, b)
+  if (!z) return
+  const w = s.length * 21 + 20
+  at(x, y, theta, k * z)
+  const dx = (u - x) / k,
+    dy = (v - y) / k
+  const tx = dx * cos(theta) + dy * sin(theta),
+    ty = dy * cos(theta) - dx * sin(theta)
+  const n = clamp(tx * 0.52, -w * 0.67, w * 0.67)
+  const d = `M${-w} 1C${-w - 6} -65 ${w - 4} -65 ${w} -3Q${w + 6} 32 ${n + 14} 42L${tx} ${ty}L${n - 12} 43Q${-w} 44 ${-w} 1Z`
+  path(d, box ? B : W, K, 3.2)
+  for (let i = 0; i < s.length; i++) {
+    const p = pop(f, a + Math.floor(1.8 * i), b + 2)
+    if (p)
+      glyph(s[i], (i - (s.length - 1) / 2) * 41, 3 + 3 * sin(i * 27), p, 0.13 * cos(i * 5 + 1), box ? W : K)
   }
-  end()
-}
-
-export function note(x, y, s, angle = 0, col = K, pair = false) {
-  if (s <= 0) return
-  at(x, y, angle, s)
-  oval(-5, 1, 11, 7, col, null, 0, -0.36)
-  seg(4, 0, 4, -39, 5.2, col)
-  if (pair) {
-    path('M2 -40L34 -48L33 -36L2 -30Z', col)
-    seg(31, -43, 31, -6, 5, col)
-    oval(23, -5, 11, 7, col, null, 0, -0.36)
-  } else path('M2 -40Q24 -36 19 -16 Q17 -26 3 -26Z', col)
-  end()
-}
-
-export function burst(x, y, k, angle = 0, bites = 1, s = 1) {
-  if (k <= 0) return
-  at(x, y, angle, s * k)
-  star(4, 6, 91, K, 13, 0.73, 0.1)
-  star(0, 0, 91, R, 13, 0.73, 0.1)
-  star(0, 1, 74, O, 13, 0.77, 0.14)
-  cookie(-2, 0, 0.94, 0, 0, bites)
-  ticks(21, -12, 0.44, 18, K, -0.68)
   end()
 }

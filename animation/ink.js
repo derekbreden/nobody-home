@@ -4,27 +4,15 @@ import { createCanvas, Path2D } from '@napi-rs/canvas'
 export const PI = Math.PI,
   TAU = 2 * PI,
   { sin, cos, sqrt, abs, floor, min, max } = Math
-export const K = '#182934',
-  O = '#fff3d6',
-  W = '#fff9e5',
-  R = '#ed4934',
-  B = '#126873',
-  Y = '#ffb438'
+export const K = '#282031',
+  O = '#fff5d9',
+  W = '#fffcf0',
+  R = '#ef669f',
+  B = '#164fae',
+  Y = '#faba53'
 export const clamp = (x, a = 0, b = 1) => max(a, min(x, b))
 export const mix = (a, b, p) => a + (b - a) * p
 export const unit = (t, a, b) => clamp((t - a) / (b - a))
-export const ease = (p) => p * p * (3 - 2 * p)
-export const ramp = (t, a, b) => ease(unit(t, a, b))
-export const arc = (t, a, b) => sin(PI * unit(t, a, b))
-export const hold = (t, a, b, inTime = 0.11, outTime = 0.12) =>
-  ramp(t, a, a + inTime) * (1 - ramp(t, b - outTime, b))
-export function track(t, ...points) {
-  let i = 2
-  while (i < points.length && t > points[i]) i += 2
-  return i === points.length
-    ? points[i - 1]
-    : mix(points[i - 1], points[i + 1], ramp(t, points[i - 2], points[i]))
-}
 export function rng(n) {
   return () => {
     n = (Math.imul(n, 1664525) + 1013904223) >>> 0
@@ -136,11 +124,6 @@ export function ticks(x, y, t, r = 32, color = K, rotation = 0, count = 3) {
     seg(x + cos(a) * s, y + sin(a) * s, x + cos(a) * e, y + sin(a) * e, 4.7 * sin(PI * t), color)
   }
 }
-export function dots(x, y, w, h, spacing, color, r = 1.3) {
-  for (let j = 0; j < h / spacing; j++)
-    for (let i = 0; i < w / spacing; i++) dot(x + (i + 0.5 * (j % 2)) * spacing, y + j * spacing, r, color)
-}
-
 // A single still plate of coarse pulp, dry pigment and fine fibres. No frame noise.
 let grain
 export function printGrain(width, height) {
@@ -160,7 +143,7 @@ export function printGrain(width, height) {
         img.data[i] = n < 0 ? 55 : 255
         img.data[i + 1] = n < 0 ? 29 : 246
         img.data[i + 2] = n < 0 ? 28 : 219
-        img.data[i + 3] = abs(n) * (n > 0 ? 23 : 21)
+        img.data[i + 3] = abs(n) * (n > 0 ? 18 : 17)
       }
     g.putImageData(img, 0, 0)
     for (let i = 0; i < width * 2.4; i++) {

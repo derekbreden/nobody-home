@@ -1,282 +1,240 @@
-"""The Other Half. Render the sound edit at 48 kHz, using the released players stem."""
+"""In Good Hands. Play the drawings' exposure sheet through the foley desk."""
 
-from pathlib import Path
-import argparse
 import json
 import subprocess
 
-import numpy as np
-from scipy import signal
-from scipy.io import wavfile
+from foley import Desk, STAGE
 
-ROOT = Path(__file__).resolve().parents[1]
-STAGE = ROOT / 'sound-stage'
-OUT = STAGE / 'out' / 'two'
-OUT.mkdir(parents=True, exist_ok=True)
-SR = 48000
-CUES = json.loads(subprocess.check_output([
+score = json.loads(subprocess.check_output([
     'node', '--input-type=module', '-e',
-    "import * as score from './animation/score.js'; console.log(JSON.stringify(score))"
-], cwd=ROOT))
-SAMPLES = SR * CUES['length']
-TAU = np.pi * 2
-rng = np.random.default_rng(2469)
+    "import * as s from './animation/score.js'; console.log(JSON.stringify(s))"
+], cwd=STAGE.parent))
+b = score['beats']
+d = Desk(score['frames'], score['fps'])
+man, box = -.23, .255
 
 
-def clock(d):
-    return np.arange(round(d * SR)) / SR
+def street():
+    d.band_cue(0, b['toe'], 28, -22.3, .049, .017)
+    for frame, pitch, pan in zip(b['title'], [392, 523, 659], [-.23, 0, .21]):
+        d.bar(frame, pitch, -23.5, pan, .136)
+        d.knock(frame + .15, -30, pan, 1, 1.3)
+    d.air(b['walk'] - 14, 13, -27.7, (-.59, .61), 320, 4200, .37)
+    d.reed(b['walk'] - 12, 9, 656, -32, (-.5, .55), 374, .018)
+    d.air(b['walk'] - 3, 9, -35, -.48)
+    for i, frame in enumerate(score['steps']):
+        d.shoe(frame, -.52 + .091 * i, i, -25 + .41 * i)
+
+    # The rising scrape in the take leads to impact 362 ms into the recording.
+    toe = b['toe']
+    d.put(toe - .362 * d.fps, d.take(16, .596), -20.5, .035)
+    d.thud(toe, -19.5, .04, 105)
+    d.knock(toe, -22, .1, 2, .92)
+    d.reed(toe + .4, 10.6, 173, -25.3, (-.1, .09), 774, .045)
+    d.air(toe + 1, 17, -28, (.01, -.18), 160, 2900)
+    d.knock(b['boxLands'], -22, box, 3, .79)
+    d.thud(b['boxLands'], -24, box, 113)
+    d.brush(b['boxLands'], -32, box, .7)
+    d.knock(b['boxLands'] + 3.3, -30, box, 1, 1.34)
+    d.reed(toe + 13, 7.8, 506, -29, -.05, 123)
+    d.thud(b['bodyLands'], -19, -.1, 73)
+    d.knock(b['bodyLands'], -24, -.12, 2, .69)
+    d.put(b['bodyLands'] + .94, d.take(24.003, .13, .66), -26, -.21)
+    d.brush(b['bodyLands'] - .3, -28, -.11, .86, True)
+    d.air(b['hatLands'] - 8, 7.9, -32, (.06, -.16), 410, 5200)
+    d.knock(b['hatLands'], -25, -.16, 1, 1.77)
+    d.bar(b['hatLands'] + .31, 293, -29, -.16, .062)
+    d.knock(b['hatLands'] + 2.9, -34, -.16, 3, 2.02)
+
+    d.air(b['protest'][0] - 4.6, 5.4, -31.6, (-.28, -.11), 450, 3800)
+    d.put(b['protest'][0], d.take(0, .875), -18, man)
+    d.bar(b['protest'][0] + 7, 301, -33, -.09, .028)
+    d.reply(*b['retort'], [(0, .14, 221, 362), (.16, .28, 285, 272), (.28, .48, 310, 388),
+                          (.51, .61, 217, 294), (.62, .76, 330, 265), (.79, 1, 269, 159)], -21, box)
+    d.air(b['retort'][0] + 1, 5.3, -33, man)
+    d.band_cue(b['turn'] - 2, b['brake'], 34, -28, .21, .024)
+    d.air(b['turn'] - 2, 9, -30, man)
+    d.brush(b['turn'], -34, man, 1.27)
+    d.shoe(b['depart'][0], -.26, 1, -26.5)
+    d.shoe(b['depart'][1], -.36, 0, -28)
+    d.put(b['sorry'][0], d.take(2, 1), -20.5, (-.26, -.37))
+    d.reply(*b['answer'], [(0, .21, 247, 175), (.26, .35, 185, 255), (.39, .52, 250, 229),
+                          (.6, .77, 202, 249), (.8, 1, 218, 147)], -23, box)
+    d.thud(b['brake'], -25, -.38)
+    d.reed(b['brake'], 5.3, 524, -28, -.34, 873, .078)
+    d.brush(b['brake'], -31, -.38, 1.57)
+    d.air(b['look'] - 1, 6, -31, (-.36, -.24))
+    d.put(b['look'] + 2, d.take(4, .928), -22, -.31)
+    d.air(b['scratch'][0] - 11, 8.6, -36, -.34, 570, 3900)
+    for i, f in enumerate(b['scratch']):
+        d.brush(f - 1.2, -30.5 + i * .55, -.32, 1.44 - .12 * i, i == 1)
+        d.pencil(f, f + 2.4, -33, -.32)
+    d.bar(b['question'], 659, -24, -.23, .153)
+    d.reed(b['question'] + 1.1, 6.5, 337, -30, -.23, 556)
 
 
-def hz(key):
-    return 440 * 2 ** ((key - 69) / 12)
+def drawing():
+    d.feed(*b['paperUp'], -23, box)
+    d.air(b['paperUp'][0] + 2, 6.4, -33, man)
+    d.knock(b['paperUp'][0] + 4, -31.4, man, 3, 1.36)
+    d.band_cue(b['paperUp'][1], b['questionIn'][0], 37, -27, .19, .039)
+    for n, hz in enumerate([698, 1047, 1397]):
+        d.bar(b['idea'] + n * 1.12, hz, -28 - n, man, .204)
+    for i, f in enumerate(b['hurry']):
+        pan = -.32 + .12 * i
+        d.air(f - 3, 4.7, -32, pan, 460, 3800)
+        d.knock(f, -29, pan, 1 + i, 1.48 - .28 * i)
+        d.thud(f, -30, pan, 117 - i * 18)
+        d.brush(f - .75, -33, pan, 1.87, not i)
+    d.air(b['pencil'] - 5, 7.1, -32, man)
+    d.bar(b['pencil'], 388, -25, man, .059)
+    d.reed(b['pencil'] + .3, 4.6, 298, -30, man, 631)
+    d.brush(b['paperCloseup'] - 3, -34, -.05, 1.53)
+
+    # The three long sides of the carton share a single contact with the paper.
+    start, end = b['boxInInk']
+    d.pencil(start, start + 9, -26, -.15)
+    d.pencil(start + 10, end - 7, -25, (-.13, .14), -1)
+    d.pencil(end - 6, end, -26.6, .15)
+    head, chin = b['personInInk']
+    for i, (a, z) in enumerate([(0, 10), (11, 15), (16, 22), (23, 29)]):
+        d.pencil(head + a, head + z, -26 - i % 2, .052, (-1) ** i)
+    for i in range(2):
+        d.bar(chin - 5 + i * 2, 750 + i * 80, -31, .052, .021)
+    d.pencil(chin - 1, chin + .4, -29, .052)
+    question, dot = b['queryInInk']
+    d.pencil(question, dot - 3, -26, .05)
+    d.bar(dot - 1, 710, -26, .05, .028)
+    d.brush(b['questionIn'][0] - 6, -35, .08, 1.25)
+    d.feed(*b['questionIn'], -24, .03, True, .92)
+    for i in range(3):
+        d.knock(b['questionIn'][1] + 3 + 3.3 * i, -29 + i, .03, i, 1 + .29 * i)
+    d.feed(*b['firstPrint'], -22.8, .03)
+    d.band_cue(b['firstPrint'][1], b['ladderIn'][0], 45, -26.8, .12, .042)
+    for i, hz in enumerate([466, 622, 466]):
+        d.reed(b['wave'] + i * 4.7, 4.6, hz, -29, .075, hz * (1.15 if i < 2 else .85))
+    d.air(b['delight'] - 5, 6, -33, man)
+    d.put(b['delight'], d.take(6, 1.152), -20.4, man)
+    d.air(b['ladderRails'][0] - 14, 8.5, -34, (man, -.04))
+    r = b['ladderRails']
+    d.pencil(r[0], r[1], -25, -.12)
+    d.pencil(r[2], r[3], -25, .12, -1)
+    for i, f in enumerate(b['ladderRungs']):
+        d.pencil(f, f + 3.4, -25.4, .035)
+        d.bar(f, [233, 294, 349, 466, 587][i], -30 + .55 * i, .035, .052)
+    d.feed(*b['ladderIn'], -23.5, .03, True, 1.01)
+    for i in range(3):
+        d.knock(b['ladderIn'][1] + 3 + 3.1 * i, -28 + i, .03, i + 1, 1.1 + .32 * i)
+    d.feed(*b['secondPrint'], -22.4, .03, pitch=1.06)
+    d.band_cue(b['secondPrint'][1], b['pencilDrop'], 51, -26, .046, .02)
+    d.reed(b['teeter'], 12, 309, -28, -.1, 437, .068)
+    d.reed(b['teeter'] + 13, 9, 421, -30, -.1, 242, .081)
 
 
-def amp(db):
-    return 10 ** (db / 20)
+def rescue():
+    d.air(b['pencilDrop'] - 1, 6, -31, -.21)
+    d.reed(b['pencilDrop'], 15.7, 918, -29, (-.18, -.34), 238)
+    for i, f in enumerate(b['pencilBounces']):
+        d.bar(f, [782, 896, 948][i], -23 - i * 2.8, -.33, .047)
+        d.put(f, d.take(26.19, .153, 1.31 - .12 * i), -29 - i * 2.6, -.32)
+    d.air(b['crouch'] - 4, 11, -30, man, 150, 2700, .29)
+    d.brush(b['crouch'], -34, man, .99)
+    d.thud(b['crouch'] + 5, -30, man, 111)
+    d.air(b['handsReady'] - 4.8, 5.8, -32, (-.26, 0))
+    d.knock(b['handsReady'], -31, -.06, 3, .86)
+    d.put(b['coax'][0], d.take(12, .76), -21, man)
+    d.reed(b['coax'][1] + 3, 8, 175, -34, -.18, 207)
+    d.knock(b['eyesShut'], -35, man, 2, 2.05)
+    d.air(b['eyesShut'] - 2, 6, -36, man, 520, 4200)
+    f = b['takeoff']
+    d.knock(f, -21, box, 1, .88)
+    d.thud(f, -22, box, 138)
+    d.put(f, d.take(20, .158, .83), -28, box)
+    d.reed(f + .35, 12, 228, -26, (.27, .09), 966)
+    d.air(f, 17, -29, (.32, .04), 350, 5100)
+    d.air(f + 12, b['catch'] - f - 12, -32, (.12, -.08), 880, 6700, .68)
+    # The catch has no weight. Only the paper and the air under it survive.
+    d.paper(b['catch'], -25.5, -.08, .94)
+    d.brush(b['catch'] - .6, -33, -.075, 1.68, True)
+    d.bar(b['peek'], 407, -34, -.19, .045)
+    d.put(b['peek'] + 3, d.take(8, .486), -24.4, man)
+    d.paper(b['lift'], -30, .01, .88)
+    d.air(b['lift'] + 2, 10, -34, (.01, -.16), 630, 6400)
+    d.reed(b['empty'], 14, 196, -27, -.1, 180)
+    d.reed(b['empty'] + 11, 13, 146.8, -26.5, -.04, 130.8)
+    d.paper(b['checkUnder'], -30, -.08, .64)
+    d.air(b['checkUnder'] + 4, 9, -32, man)
+    for i, f in enumerate(b['shake']):
+        p = .08 if i % 2 else -.1
+        d.air(f - 3.9, 5.85, -28.5, (-p, p), 405, 4220, .23)
+        d.paper(f, -27 + i * .7, p, 1.17 + .14 * i)
+    d.air(b['dropSlip'], 15.5, -33, (-.07, -.31), 540, 4700, .71)
+    d.paper(b['dropSlip'] + 14, -32, -.31, .79)
 
 
-def band(x, lo, hi):
-    sos = signal.butter(2, [lo, hi], fs=SR, btype='band', output='sos')
-    return signal.sosfilt(sos, x, axis=0)
+def inside():
+    d.air(b['grip'] - 6, 7.3, -28, (man, .06))
+    d.knock(b['grip'], -23, .12, 1)
+    d.put(b['grip'] + .6, d.take(20.28, .3, .59), -29.5, .115)
+    d.reed(b['wrench'], 22, 106, -28, man, 216, .052)
+    d.air(b['wrench'] - 2, 24, -34, .1, 120, 1750, .61)
+    for i, offset in enumerate([0, 9.2, 15, 19, 21, 23]):
+        d.knock(b['wrench'] + offset, -33 + i * 1.51, .11, i, .57 + .085 * i)
+    d.put(b['rip'] - 1.1, d.take(20, .79, 1.21), -27, (.13, -.16))
+    d.put(b['rip'], d.take(18, .667), -21.3, (.21, -.21))
+    d.knock(b['rip'], -21, .12, 3, .65)
+    d.thud(b['fall'], -18.7, -.26, 69)
+    d.knock(b['fall'], -22.4, -.26, 2, .76)
+    d.brush(b['fall'], -29, -.26, .91)
+    for i, f in enumerate(b['scraps']):
+        p = [-.37, .29, -.06][i]
+        d.paper(f, -27 - 2 * i, p, .79 + i * .18)
+        d.knock(f, -28 - i * 2.5, p, i, 1.4 + .2 * i)
+
+    d.band_cue(b['machine'], b['click'], 54, -26.1, .08, .013, swell=4)
+    d.reed(b['machine'], 13, 112, -25, box, 313, .054)
+    d.put(b['machine'], d.take(24, .149, .65), -24, box)
+    for i, f in enumerate(b['printRun']):
+        d.feed(f, f + 10, -25.8 + min(i, 5) * .34, box, pitch=[1, 1.06, .93, 1.12][i % 4])
+        if f + 15 < b['click']:
+            d.paper(f + 13, -32 + .22 * i, (box, -.19 + i * .05), 1.17 - i * .033)
+    d.reed(b['dismay'], 17, 247, -25, man, 91, .02)
+    d.air(b['reach'] - 3, 13.4, -29, (man, .12), 255, 3900)
+    d.brush(b['reach'] + 17, -33, .03, .83)
+    off = b['click']
+    # Stop the exposed rollers and the band together under the switch contact.
+    d.mix[off * d.n:] = 0
+    d.put(off - .13, d.take(24, .153), -20.6, .18)
+    d.knock(off, -24.5, .18, 2, .87)
+    d.reed(off + .33, 4, 411, -27.8, box, 77)
+    d.air(b['sag'] - 1, 11, -40, man, 140, 2200)
+    nose, sigh, settle = b['nose'], b['sigh'], b['settle']
+    d.brush(nose - 2.4, -40, -.02, 1.95, True)
+    d.put(nose - .12, d.take(26.219, .121, 1.31), -36, -.02)
+    d.put(sigh, d.take(10, 1.75), -19.4, man, .026, .045)
+    # Follow the loose sheet across the exhale, with gaps between the turns.
+    d.brush(sigh + 1.8, -35, (-.04, .13), 1.26)
+    d.brush(sigh + 10, -36.5, (.13, .25), 1.13, True)
+    d.brush(settle - 19, -38.5, (.25, .34), 1.36)
+    d.brush(settle - 9, -40.5, (.34, .39), 1.4, True)
+    d.put(settle - .19, d.take(26.219, .131, .87), -36.5, .4)
 
 
-def envelope(n, attack, release):
-    env = np.ones(n)
-    for sec, part in [(attack, env), (release, env[::-1])]:
-        m = min(n, round(sec * SR))
-        part[:m] *= np.sin(np.linspace(0, np.pi / 2, m)) ** 2
-    return env
-
-
-def decode(file):
-    data = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(file), '-ar', str(SR),
-                                    '-ac', '2', '-f', 'f32le', '-'])
-    return np.frombuffer(data, dtype='<f4').reshape(-1, 2).copy()
-
-
-def put(bus, at, audio, db, pan=0., attack=.003, tail=.025):
-    """Set the RMS of the event before panning. Preserve its internal dynamics."""
-    pos = round(at * SR)
-    data = np.asarray(audio, dtype=float)
-    if data.ndim == 1:
-        data = data[:, None]
-    data = data[:len(bus)-pos]
-    if not len(data):
-        return
-    data = data * envelope(len(data), attack, tail)[:, None]
-    gain = amp(db) / max(np.sqrt(np.mean(data * data)), 1e-7)
-    event = data * np.sqrt([1-pan, 1+pan])
-    # Lower an entire take if a single close-miked impact eats the mix headroom.
-    event *= min(gain, .305 / max(np.max(np.abs(event)), 1e-9))
-    bus[pos:pos+len(data)] += event
-
-
-def players():
-    """Conform the original studio recordings. Only needed to change the stem."""
-    stage = np.zeros((SAMPLES, 2))
-    for name, at, source, duration, db, fade, tail in [
-        ('stroll', .04, 1.31, 6.53, -24, .07, .09),
-        ('curious', 28.23, .38, 10.06, -29.5, .52, .63),
-        ('curious', 45.81, 19.93, 5.53, -30, .59, .17),
-        ('finale', 68.89, 15.94, 5.36, -26, .44, .48),
-    ]:
-        x = decode(STAGE / 'out' / 'music' / f'score_{name}.mp3')
-        x = x[round(SR*source):round(SR*(source+duration))]
-        put(stage, at, .64 * x + .36 * x.mean(axis=1, keepdims=True), db, 0, fade, tail)
-
-    for name, at, db, pan in [
-        ('cardboard_thunk', 6.28, -23, .17), ('grunt_angry', 7.47, -22, -.2),
-        ('mumble_apology', 10.15, -23, -.2), ('mumble_puzzled', 14.19, -23, -.35),
-        ('mumble_warm', 27.84, -24, -.26), ('palm_brush', 30.18, -32, -.15),
-        ('grunt_interrupt', 41.49, -24.5, -.24), ('tape_rip', 50.28, -25, .1),
-        ('cardboard_rip', 50.87, -21, 0), ('chalk_crumble', 51.11, -34, .26),
-        ('sigh_deep', 57.36, -23, -.2), ('plug_yank', 63.16, -24, .05),
-        ('chuckle_relief', 64.41, -24, -.28),
-    ]:
-        x = decode(STAGE / 'out' / 'sfx' / (name+'.mp3')).mean(axis=1)
-        put(stage, at, x, db, pan, .004, .038)
-    assert np.max(np.abs(stage)) < .99
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2',
-                    '-i', '-', '-sample_fmt', 's16', '-compression_level', '8',
-                    str(STAGE / 'players.flac')], input=stage.astype('<f4').tobytes(), check=True)
-
-
-def pluck(key, duration=.42, bright=False):
-    t = clock(duration)
-    f = hz(key)
-    phase = t * f * TAU + .23*(1-np.exp(-130*t))
-    ratios = (1, 3.994, 9.14) if bright else (1, 2.001, 3.006, 4.008)
-    tone = sum(.58**i * np.sin(phase*r) * np.exp(-t*(3.5+6*i)/duration)
-               for i, r in enumerate(ratios))
-    return tone + .075 * band(rng.normal(size=len(t)), 300, 6000)*np.exp(-t*145)
-
-
-def whistle(pitch, duration, singer):
-    t = clock(duration+.095)
-    x = t/duration
-    bend = -.75*np.exp(-t*59)+.09*np.sin(t*TAU*5.5)-.33*np.maximum(0, x-.85)
-    if singer:
-        bend = .12*np.exp(-t*63)
-    f = hz(pitch+12)*2**(bend/12)
-    phase = TAU*np.cumsum(np.broadcast_to(f, t.shape))/SR
-    breath = band(rng.normal(size=len(t)), 850, 5600)
-    if singer:
-        y = np.sin(phase) + .23*np.sin(2*phase)+.15*np.sin(3*phase)+.07*np.sin(5*phase)
-        y = y * (.84+.16*np.exp(-t*12)) + .12*breath*np.exp(-t*26)
-    else:
-        y = np.sin(phase) + .095*np.sin(2*phase) + .044*np.sin(3*phase)
-        y += .13*breath*(.6+1.2*np.exp(-t*33))
-    return y * envelope(len(t), .009 if singer else .029, .117)
-
-
-def slide(f0, f1, duration, decay=5):
-    t = clock(duration)
-    return signal.chirp(t, f0, duration, f1, method='quadratic')*np.exp(-t*decay/duration)
-
-
-def knock(base=143):
-    t = clock(.18)
-    body = sum(np.sin(t*TAU*base*r)*np.exp(-t*d) for r, d in
-               [(1, 31), (1.66, 41), (3.03, 52), (6.25, 65)])
-    return body + 1.9*band(rng.normal(size=len(t)), 440, 5400)*np.exp(-t*260)
-
-
-def swish(bus, start, d, db, pan, lo=320, hi=5200):
-    t = clock(d)
-    put(bus, start, band(rng.normal(size=len(t)), lo, hi)*np.sin(np.pi*t/d)**1.8, db, pan)
-
-
-def bite():
-    # A dry fracture followed by diminishing small crumbs and a hollow second bite.
-    t = clock(.248)
-    out = np.zeros_like(t)
-    for n in range(22):
-        onset = 0 if n == 0 else rng.beta(.83, 2.7)*.21
-        s = clock(.041)
-        edge = band(rng.normal(size=len(s)), rng.uniform(650, 1980), 10500)
-        freq = rng.uniform(530, 2730)
-        crumb = (edge + .5*np.sin(TAU*freq*s)) * np.exp(-s*rng.uniform(120, 380))
-        index = round(SR*onset)
-        count = min(len(crumb), len(out)-index)
-        out[index:index+count] += crumb[:count]*(1-onset*3)
-    out += .36*np.sin(TAU*243*t)*np.exp(-t*48)
-    return out
-
-
-def chatter(bus, start, stop, db, cadence, root=174):
-    """A row of little voiced pulses with two sliding resonances in each."""
-    on = start
-    i = 0
-    while on < stop-.035:
-        d = cadence*rng.uniform(.79, 1.22)
-        t = clock(min(d*.93, stop-on))
-        f = root * [1, 1.26, 1.5, .94, 1.12, 1.33][i%6]
-        ph = f*TAU*(t+.09*t*t/d)
-        wave = sum(np.sin(k*ph) / k**.8 for k in range(1, 14))
-        v = [480, 710, 390, 810, 610][i%5]
-        formant = band(wave, v*.83, v*1.31) + .83*band(wave, 1080+i%4*230, 1750+i%4*230)
-        put(bus, on, formant+.41*wave, db-1.1*(i%3), .31, .012, .022)
-        put(bus, on, knock(f*.85), db-10, .36)
-        on += d * (1.72 if i%7 == 6 else 1.0)
-        i += 1
-
-
-def score_and_effects():
-    mix = decode(STAGE / 'players.flac')
-    if len(mix) != SAMPLES:
-        raise ValueError('The players stem and exposure sheet must end on the same sample')
-    bus = np.zeros_like(mix)
-    for a, key, d, who in CUES['tune']:
-        p = .29 if who == 1 else -.28
-        db = -24 if who == 2 else -23.5 if who else -22
-        put(bus, a, whistle(key, d, who), db, p)
-        if who:
-            put(bus, a, knock(198), db-13, p)
-    # A small string section stays out of the exchanges between the two singers.
-    for start, step, keys, level in [
-        (6.47, .17, [48, 43, 39, 36], -30), (11.56, .51, [43, 47, 48], -30),
-        (14.36, .33, [51, 55, 59], -32), (16.51, .55, [36, 43, 39], -30),
-        (19.6, .34, [36, 43, 48, 51, 43, 39, 41, 48], -32),
-        (22.44, .34, [36, 48, 43, 39, 41, 43, 46], -32),
-        (25.19, .35, [36, 43, 48, 51, 43, 41, 39, 46], -31),
-        (39.01, .38, [48, 51, 55, 58, 60], -31),
-        (42.15, .53, [43, 47, 50], -32), (52.04, .51, [48, 47, 46, 45], -31),
-        (56.69, .74, [43, 42, 41, 39], -34), (75.51, .12, [36, 48, 55, 63], -27),
-    ]:
-        for i, key in enumerate(keys):
-            put(bus, start+step*i, pluck(key, .54), level-1.6*(i%2), (-1)**i*.17)
-    for at, keys, length, db in [
-        (.38, [72, 79], .65, -31), (.88, [75, 82], .72, -31),
-        (14.4, [75, 81], .82, -33), (24.96, [72, 75, 79, 82, 87], .7, -31),
-        (26.64, [75, 82], .56, -31), (27.59, [70, 75, 79], .84, -33),
-        (28.91, [79, 87], .66, -28), (31.08, [72, 79], .61, -30),
-        (33.04, [75, 79], .76, -32), (54.86, [63, 70, 75], 1.73, -33),
-        (58.64, [60, 67, 75], 1.8, -35), (65.19, [63, 70], 1.21, -34),
-        (75.89, [70, 75, 79, 84], 1.0, -32),
-    ]:
-        for j,key in enumerate(keys):
-            put(bus, at+j*.059, pluck(key,length,True), db, .3*(j%2-.5))
-
-    for i, a in enumerate([3.51,4,4.5,5,5.5,6,11.6,12.08,12.57,18.17,19.61,20.1,29.28,29.73,30.22]):
-        put(bus, a, knock(91+(i%2)*26), -32+i%2, -.27)
-        swish(bus, a-.073, .104, -39, -.27, 620, 4700)
-    put(bus, 6.5, knock(91), -22, .08)
-    put(bus, 6.54, slide(196, 733, .48, 2.5), -27, -.15)
-    put(bus, 7.42, knock(108), -27, -.15)
-    put(bus, 8.76, slide(250, 655, .22, 2.9), -32, -.14)
-    chatter(bus, 9, 9.85, -23, .13)
-    chatter(bus, 12.87, 13.81, -28, .22, 158)
-    for t in [14.41, 14.84, 15.26]:
-        swish(bus,t,.13,-35,-.36,980,6000)
-    put(bus, 18.22, slide(312, 960, .28), -35, -.38)
-    put(bus, 25.74, slide(215, 861, .42, 1.8), -27, .24)
-    put(bus, 26.63, knock(222), -32, .03)
-
-    for a, d, db, p in [(3,.31,-33,0),(6.51,.43,-30,-.12),(11.39,.26,-34,-.2),
-                        (18.58,.25,-32,-.3),(24.71,.29,-33,.1),(28.21,.41,-33,.08),
-                        (31.41,.31,-34,0),(33.93,.39,-32,0),(36.36,.35,-33,-.25),
-                        (43.65,.34,-30,-.33),(46.62,.45,-30,-.29),(49.45,.51,-33,0),
-                        (53.59,.4,-36,-.15),(56,.51,-37,-.25),(64.08,.93,-34,-.1)]:
-        swish(bus,a,d,db,p)
-    put(bus,32.72,bite(),-23)
-    put(bus,32.71,knock(241),-26)
-    for a, f, level, p in [(34.93, 146, -25, -.12), (35.18, 149, -25, -.12),
-                           (35.68, 213, -26, .25), (35.94, 216, -26, .25),
-                           (37.74, 194, -29, .1), (38.03, 143, -27, .2)]:
-        put(bus,a,knock(f),level,p)
-    put(bus,36.09,slide(330,146,.26,2),-32,.2)
-    swish(bus,36.77,.4,-32,.05)
-    put(bus,37.78,slide(412,179,.29,2),-30,.24)
-    for i,a in enumerate(CUES['crunches']):
-        db = -23.8 if i<4 else -27.6-.82*(i%3)
-        put(bus,a,bite(),db,.26)
-        put(bus,a+.051,knock(140+(i%3)*36),db-4,.28)
-    chatter(bus,47.12,51.17,-30,.114)
-    for a,f in [(51.53,95),(51.68,158),(51.78,230),(51.91,294)]:
-        put(bus,a,knock(f),-27,.1)
-    chatter(bus,51.86,54.63,-29,.135)
-    chatter(bus,55.81,60.25,-29,.125)
-    chatter(bus,61.82,63.245,-24,.093)
-    put(bus,63.25,knock(109),-25,.13)
-    put(bus,63.26,slide(718,73,.16,2.1),-28,.16)
-
-    mix += bus
-    # Short exterior reflections from the wall across the canal.
-    result = mix.copy()
-    for delay, gain in [(.029,-23),(.051,-27),(.103,-32)]:
-        n=round(delay*SR)
-        result[n:] += mix[:-n,::-1]*amp(gain)
-    for ch in range(2):
-        air=band(rng.normal(size=SAMPLES), 135, 2800)
-        result[:,ch] += air*amp(-57)/np.std(air)
-    result *= envelope(SAMPLES,.019,.245)[:,None]
-    # Leave headroom for the single gain change at mastering.
-    wavfile.write(OUT/'premix.wav', SR, result.astype(np.float32))
+def summit():
+    start, end = b['pullback']
+    d.band_cue(start, end + 4, 62, -22.8, .32, .06, swell=8.5)
+    d.air(start + 6, end - start - 9, -36, (-.24, .21), 115, 950)
+    d.feed(*b['farPrint'], -30.3, .35, pitch=1.26)
+    d.band_cue(b['iris'][0] - 2, score['frames'], 69, -22.8, .027, .16)
+    d.air(b['iris'][0], 28, -33, 0, 120, 1800)
+    d.bar(b['iris'][1], 262, -25, 0, .08)
+    d.knock(b['iris'][1], -27, 0, 3, 1.42)
 
 
 if __name__ == '__main__':
-    ap=argparse.ArgumentParser()
-    ap.add_argument('--conform', action='store_true', help='Reprint the players track from the local studio takes')
-    if ap.parse_args().conform:
-        players()
-    score_and_effects()
+    street()
+    drawing()
+    rescue()
+    inside()
+    summit()
+    d.write()

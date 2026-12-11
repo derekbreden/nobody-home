@@ -1,26 +1,24 @@
-# A duet for one
+# What lands in his hands?
 
-[![Pip conducting an exchange with the box.](../docs/assets/whistle.jpg)](https://derekbreden.github.io/nobody-home/)
+In [*In Good Hands*](https://derekbreden.github.io/nobody-home/), listen for the difference between two landings. At **6.38 seconds**, a pair of shoes hits the street in quick succession, with a low thud underneath. At **39.42 seconds**, all that arrives is the dry flutter of paper. The band has packed up for the catch.
 
-**Pip** sings C, E♭, G. Each note has a little air in it and slides up to pitch. **The box** fills in F, E♭. It hits the pitch straight away, with a woody tick at the front of the sound.
-
-The [cue sheet](../animation/score.js) supplies the whistle onsets, pitches, lengths and performers to both the drawing program and the sound edit. It also supplies every crunch. The first is hospitality. The next comes a little too soon.
-
-| Cue | What to listen for |
+| Time | What to listen for |
 | --- | --- |
-| 6.50 s | The band stops at the toe of the shoe. The hollow hit and the rising pitch of the flying beret go in opposite directions. |
-| 16.65–24.74 s | A slow call, an answer, a test, then a quicker variation. The second voice comes from the other side of the stereo image. |
-| 32.72 s | A short fracture, small irregular crumbs, a low wooden knock under the break. |
-| 34.93–35.94 s | Two knocks from outside, then two higher knocks from inside. |
-| 38.44–50.75 s | The gaps between crunches close. The cardboard voice joins in as the biscuit disappears behind Pip’s back. |
-| 54.86 s | A few soft high notes on the seam. Make room for the sigh. |
-| 63.25 s | Cut off the babble at the switch. Leave the soft outdoor air. |
-| 66.68–75.22 s | Three notes, a long wait, two notes at a distance. |
+| 2.50–6.83 s | A sole scuffs, a heel clicks, a toe follows. The jazz stops on impact. The carton, the man and his hat land separately. |
+| 7.46–12.75 s | A splutter on the left gets a reedy answer on the right. Both voices soften for the apology. A shoe squeaks to a stop under the reply. |
+| 15.50 s | The first sheet comes up. A latch catches, the rollers turn, the paper flexes and the latch snaps shut. |
+| 18.38–22.83 s | The lead stays down for three sides of the carton. Listen for two tiny taps for the eyes and the last dot under the question mark. |
+| 27.75–30.17 s | Two long strokes for the rails. Five short ones climb the ladder. |
+| 33.54–39.42 s | Three pencil bounces, a coaxing murmur, a launch and a very light catch. |
+| 45.17–51.17 s | Three shakes of the paper. The cardboard creaks under strain, tears and comes down in pieces. |
+| 51.50–59.17 s | Ten more passes through the rollers. The switch takes the band out with the motor. |
+| 60.25–62.67 s | The last sheet taps his nose. His sigh lifts it off. Listen to it flutter away to the right. |
+| 68.75 s | One last whirr and snap, far away. |
 
-## Reprinting the soundtrack
+## Print the sound
 
-[The players stem](players.flac) is a stereo edit of the studio’s ElevenLabs jazz, nonverbal performances and recorded effects. The source takes stay off the site. The stem contains the placed performances and is sufficient to rebuild the mix. The optional `--conform` switch in [the sound edit](mix.py) is for a studio checkout with the original takes.
+From the repository root, run `python3 sound-stage/mix.py` with the film’s Python dependencies, FFmpeg and Node installed. The result is a 72-second, 24-bit stereo master at `sound-stage/out/three/master.wav`. Each frame of the [exposure sheet](../animation/score.js) occupies exactly 2,000 samples per channel at 48 kHz.
 
-The mix program synthesizes the two whistles, plucked accompaniment, short pitched gestures, footsteps, knocks, biscuit fractures and box chatter. A fixed seed keeps the crumbs in sync across renders. The master uses a peak limiter before a constant gain trim. The release is stereo AAC at 48 kHz.
+The [studio reel](players.flac) contains edited excerpts of the project’s ElevenLabs recordings. The first 14 seconds hold seven wordless performances. The next 14 hold the cardboard, tape, brush, switch and brittle crackles. Eight jazz passages follow. The [foley desk](foley.py) builds the rest, including the graphite strokes, the machine’s voice and its rollers. The [mix](mix.py) places these sounds against the drawings. There are no online calls.
 
-To check a new print, run `audio-post verify docs/assets/the-other-half.mp4 -o sound-stage/out/two/qa --phone-preview` with the [audio-post bench](../.agents/skills/audio-post/SKILL.md). The [sound captions](../docs/assets/sounds.vtt) follow the same cut.
+The master uses a peak limiter and a fixed gain trim. To check the final print with the optional [audio-post bench](../.agents/skills/audio-post/SKILL.md), run `audio-post verify path/to/film.mp4 -o sound-stage/out/three/qa --phone-preview`. The target is −16 LUFS with true peaks below −1.75 dBTP. The screening page offers [English sound captions](../docs/assets/sounds.vtt).

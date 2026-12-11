@@ -1,26 +1,26 @@
-# The Other Half
+# In Good Hands
 
-[![A man in a scarlet beret offers a chocolate chip biscuit to a whistling box. Play The Other Half.](docs/assets/cover.jpg)](https://derekbreden.github.io/nobody-home/)
+[![A man with a blue pencil, a cardboard carton and a rather large question mark. Play In Good Hands.](docs/assets/in-good-hands.jpg)](https://derekbreden.github.io/nobody-home/)
 
-**[Watch the film](https://derekbreden.github.io/nobody-home/)** · [Step through the stumble](https://derekbreden.github.io/nobody-home/#flipbook) · [Download the MP4](https://derekbreden.github.io/nobody-home/assets/the-other-half.mp4)
+**[Watch the film](https://derekbreden.github.io/nobody-home/)** · [Step through three scenes with sound](https://derekbreden.github.io/nobody-home/#flipbook) · [Download the MP4](https://derekbreden.github.io/nobody-home/assets/in-good-hands.mp4)
 
-Pip whistles three notes. A cardboard box knows the other two.
+A man trips over a box. They both apologize.
 
-A 77-second wordless cartoon from an idea by Derek Bredensteiner. Made with Codex, a drawing program written for this film, and music and sound recordings generated with ElevenLabs. The screening page has optional sound captions and a story description.
+A 72-second wordless cartoon from an idea by Derek Bredensteiner. Made with Codex, drawings animated in JavaScript and a mix of synthesized foley and edited ElevenLabs recordings. The player offers English sound captions. The illustrated notes below the player include an optional full description of the story.
 
 ## Inside the production
 
-| Department | Look inside |
+| Department | On the table |
 | --- | --- |
-| [Writers’ room](writers-room/) | The sixteen-panel board and the business with the biscuit. Contains the ending. |
-| [Art director’s hot seat](art-director/) | Look for the shoe, the knuckles and the edge of the slot in nine contact poses. |
-| [Sound stage](sound-stage/) | Play the two sides of a five-note phrase and follow the crunches to the cut. |
-| [Animation](animation/) | The drawings, timed poses, score cues, camera and renderer. |
-| [Screening room](docs/) | The static site served by GitHub Pages from the main branch. |
+| [Writers’ room](writers-room/) | Sixteen pictures, a very obliging carton and the ending. |
+| [Art director’s hot seat](art-director/) | The hat, the catch and the sheet that gets the last word. |
+| [Sound stage](sound-stage/) | The sound of a body landing and the sound of a piece of paper landing. |
+| [Animation](animation/) | Character drawings, timed poses, camera moves, props and the frame renderer. |
+| [Screening room](docs/) | GitHub Pages publishes this directory from the main branch. |
 
 ## Make a print
 
-The film builds offline after dependency installation. Use Node 22, a Python 3.11+ environment with NumPy and SciPy, and FFmpeg with libx264 and AAC. From the repository root, with a Python virtual environment active, run
+Use Node 22, Python 3.11 or later in a virtual environment, and FFmpeg with libx264 and AAC. From the repository root run
 
 ```sh
 npm ci
@@ -28,10 +28,12 @@ python3 -m pip install -r requirements.txt
 npm run film
 ```
 
-The build prints 1,848 frames at 24 fps, masters a 48 kHz stereo mix, and writes the [1080p movie](docs/assets/the-other-half.mp4), poster, flipbook and boards. It uses the included [studio stem](sound-stage/players.flac). No account or API key is needed.
+After the dependencies are installed, the production runs offline. It draws 1,728 frames at 24 fps, assembles the stereo soundtrack from the [studio reel](sound-stage/players.flac) and prints the [1080p movie](docs/assets/in-good-hands.mp4), poster, illustrated boards and three flipbooks with their sound excerpts.
 
-For a single drawing, pass seconds to `npm run frame -- 6.75 26.96`. The PNGs land in `animation/out/two/` under the nearest frame number. Run `npm run press` for the site artwork and boards, or `npm run audit` to check the support foot and the reach of the street poses.
+Use `npm run frame -- 6.125 22.75 39.5` to print individual frames by time in seconds. Look in `animation/out/three/` for PNGs named by frame number. `npm run press` prints the still artwork and flipbook strips. `npm run audit` checks the six support feet in the approach, the toe contact and the reach of the articulated poses.
 
-Serve the [screening page](https://derekbreden.github.io/nobody-home/) locally with `python3 -m http.server 8000 --directory docs` and visit [localhost](http://localhost:8000/).
+For local playback, run `python3 -m http.server 8000 --directory docs` and open [the screening page](http://localhost:8000/).
+
+The earlier short [The Other Half](https://derekbreden.github.io/nobody-home/assets/the-other-half.mp4) and [its complete production](https://github.com/derekbreden/nobody-home/tree/2239735e05ed990a35584928dfa8bbc6db23957a) are available separately.
 
 The [license](LICENSE) covers the code under MIT and the story, artwork and film under CC BY 4.0.

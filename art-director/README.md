@@ -1,34 +1,25 @@
-# The art director’s hot seat
+# The last thing to stop
 
-[![Three rows show a shoe hitting the carton, a bent arm knocking, and a biscuit passing into the slot.](contacts.jpg)](contacts.jpg)
+[![Three rows of drawings. A hat in flight, a paper catch and the last sheet riding a sigh.](contacts.jpg)](contacts.jpg)
 
-## Check the contacts
+[Play these three passages with sound or step through the drawings.](https://derekbreden.github.io/nobody-home/#flipbook)
 
-**First row.** The toe reaches the near corner. The planted foot stays put as Pip pitches forward. The trailing shoe lifts, the beret continues up, and the scarf draws the direction of travel. [Scrub the whole action](https://derekbreden.github.io/nobody-home/#flipbook).
+## A little man with a very long profile
 
-**Second row.** The glove draws back, touches the edge of the carton, then recoils. Watch the angle inside the elbow. The knuckles get to the cardboard by opening that angle.
+The brim, the nose, the moustache and the pencil point in four different directions. The body is one cream shape from the brim almost to the knees. Leave the middle of it empty. A hand crossing it should be as legible as ink on a blank sheet.
 
-**Third row.** The biscuit turns edge-on, sticks, and gets a little push. The empty glove has to come away before the next joke can begin.
+The street gets two broad passes of colour and a few boards running away from the horizontal. The blue and pink on the wall have a second job in close-up. Blue belongs to the man. Pink belongs to the box. A little field of dry pigment stays still beneath the moving drawings.
 
-## Pick out the soloist
+## Three kinds of flight
 
-[![A tiny singer in matching clothes stands in Pip’s palm.](../docs/assets/company.jpg)](../docs/assets/company.jpg)
+**Top row · frames 132, 147, 164.** Start with the foot that stays behind. Its ankle has been planted since frame 120. The other toe stops against the carton on 132. His heel comes up and his weight rolls over the obstruction. The body comes down on 153. The hat has another eleven frames in the air. It rotates about the crown.
 
-The beret, nose, moustache and scarf carry the likeness. Test the little figure at the size of a thumbnail. He needs to read as Pip’s idea of the perfect companion before he bows.
+**Middle row · frames 912, 926, 947.** A sheet is remarkably good at spoiling a nice clean parabola. Show its back as it turns. Keep both hands open and make the sheet wide enough to cover them. Cut to his point of view just before it lands. Only the thumbs should be sticking out. Push the hands down a little under the impact.
 
-For the head scratch, keep the elbow outside the cheek. The far sleeve passes behind the jaw and the index finger comes forward just below the beret. The question mark gets a patch of clear sky.
+**Bottom row · frames 1446, 1467, 1486.** The switch stops the rollers. The loose sheets keep their momentum. One lands on his nose, rides the intake of breath and catches the exhale. By the time it reaches the pile, the camera has already started to move.
 
-## Keep the two voices apart
+## What to check in motion
 
-[![Pip whistles across an open space toward the box.](../docs/assets/whistle.jpg)](../docs/assets/whistle.jpg)
+The walking foot stays planted in street coordinates while the other leg passes. During a turn, a face-on drawing bridges the two profiles. When the hand passes close to the shoulder, the elbow comes towards the viewer. The forearm looks shorter for a few frames, then opens out again.
 
-- Pip’s balloons are ivory, with irregular marks in dark ink. The box answers in reversed colours. Their first symbols match.
-- A whistled note travels across the space between them. A crunch stays with the box. Its jagged red outline and missing bite make it readable with the sound off.
-- The box has a slot, a label and two arrows. Leave off the eyes. Pip supplies the face in the daydream.
-- The warm pavement, blue-green coat and scarlet accents keep the figure separate from the skyline. The paper grain is stationary so a held drawing stays quiet.
-
-## Projection notes
-
-The drawings use a 1280 × 720 field. A step covers 112 units in twelve frames. During support, the planted ankle moves back in local coordinates by the distance the body travels. The elbow and knee are solved between the anchored extremity and the moving body. The inserts have their own poses.
-
-The [pose check](../animation/render.js) samples planted ankles and measures shoulder-to-wrist and hip-to-ankle distances on the street. It cannot tell whether a glove obscures an expression. Use the [storyboard](../writers-room/board.jpg) for staging, then check the contact frames in motion.
+A separate exposure sheet places the sounds. One frame at 24 fps lasts exactly 2,000 samples at 48 kHz. A pencil line, a rail, a rung and a dot all make different demands on that interval.

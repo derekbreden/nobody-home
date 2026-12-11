@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff4d9">
-  <title>The Other Half · A Nobody Home cartoon</title>
-  <meta name="description" content="Pip whistles the first three notes. A cardboard box knows the other two. Watch a 77-second wordless cartoon by Derek Bredensteiner.">
-  <meta property="og:title" content="The Other Half">
-  <meta property="og:description" content="Pip whistles the first three notes. A cardboard box knows the other two.">
+  <meta name="theme-color" content="#fff8eb">
+  <title>In Good Hands · A Nobody Home cartoon</title>
+  <meta name="description" content="A man trips over a box. They both apologize. Watch In Good Hands, a 72-second wordless cartoon by Derek Bredensteiner.">
+  <meta property="og:title" content="In Good Hands">
+  <meta property="og:description" content="A man trips over a box. They both apologize.">
   <meta property="og:type" content="video.movie">
   <meta property="og:url" content="https://derekbreden.github.io/nobody-home/">
-  <meta property="og:image" content="https://derekbreden.github.io/nobody-home/assets/cover.jpg">
-  <meta property="og:image:alt" content="The Other Half. A man in a scarlet beret offers a biscuit to a whistling box.">
+  <meta property="og:image" content="https://derekbreden.github.io/nobody-home/assets/in-good-hands.jpg">
+  <meta property="og:image:alt" content="In Good Hands. A man with a blue pencil faces a carton with a pink question mark.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <header class="wrap">
@@ -27,22 +27,22 @@
   </header>
   <main>
     <article class="wrap" id="film" aria-labelledby="title">
-      <h1 id="title" class="sr">The Other Half</h1>
+      <h1 id="title" class="sr">In Good Hands</h1>
       <div class="frame">
         <video id="movie" width="1920" height="1080" controls playsinline preload="none"
-               poster="assets/cover.jpg" aria-label="The Other Half, a wordless cartoon">
-          <source src="assets/the-other-half.mp4" type="video/mp4">
-          <track kind="captions" srclang="en" label="English sound captions" src="assets/sounds.vtt">
-          <a href="assets/the-other-half.mp4">Watch the film as an MP4</a>
+               poster="assets/in-good-hands.jpg" aria-label="In Good Hands, a wordless cartoon">
+          <source src="assets/in-good-hands.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English sound captions" src="assets/sounds.vtt?v=3">
+          <a href="assets/in-good-hands.mp4">Watch the film as an MP4</a>
         </video>
-        <button id="watch" class="watch" type="button" hidden aria-label="Play The Other Half, 1 minute 17 seconds">
-          <span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2L22 12L5 22Z"/></svg><span id="action">Play film</span><small>1:17</small></span>
+        <button id="watch" class="watch" type="button" hidden aria-label="Play In Good Hands, 1 minute 12 seconds">
+          <span class="ticket"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2L22 12L5 22Z"/></svg><span id="action">Play film</span><small>1:12</small></span>
         </button>
       </div>
-      <p id="error" role="status" hidden>Playback stalled. <a href="assets/the-other-half.mp4">Open the MP4 directly</a>.</p>
+      <p id="error" role="status" hidden>Playback stalled. <a href="assets/in-good-hands.mp4">Open the MP4 directly</a>.</p>
       <div class="billing">
-        <p>Pip whistles three notes. A cardboard box knows the other two.</p>
-        <a class="download" href="assets/the-other-half.mp4" download>
+        <p>A man trips over a box. They both apologize.</p>
+        <a class="download" href="assets/in-good-hands.mp4" download>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2V16 M6 10L12 16L18 10 M3 17V21H21V17"/>
           </svg>Download MP4
@@ -53,54 +53,63 @@
       <div class="wrap book">
         <div>
           <p class="eyebrow">The flipbook</p>
-          <h2 id="flip-title">Mind the box.</h2>
-          <p>The shoe stops first. The rest of Pip needs a moment. His hat takes a little longer.</p>
-          <p class="hint">Drag through two seconds of the stumble, one frame at a time.</p>
+          <h2 id="flip-title">Hear the weight.</h2>
+          <div class="scenes" role="group" aria-label="Select a scene">
+            <button type="button" data-shot="trip" aria-pressed="true">Stumble</button>
+            <button type="button" data-shot="catch" aria-pressed="false">Catch</button>
+            <button type="button" data-shot="sigh" aria-pressed="false">Sigh</button>
+          </div>
+          <p id="note">First the shoe hits cardboard. Then two soles hit the street. His hat takes its time.</p>
+          <p class="hint">Play two seconds with sound, or drag through the drawings one at a time.</p>
         </div>
         <figure>
           <div class="cel">
-            <img id="strip" src="assets/steps.jpg" loading="lazy" width="4032" height="2268" alt="Pip catches his shoe on a box and tries to keep his balance.">
+            <img id="strip" src="assets/trip-strip.jpg" loading="lazy" width="4032" height="2268" alt="A stumble sends a hat flying.">
           </div>
           <figcaption>
+            <button id="listen" aria-label="Play this scene with sound" title="Play with sound"><span aria-hidden="true">▶</span></button>
             <button id="back" aria-label="Previous frame" type="button">‹</button>
-            <input id="timing" aria-label="Stumble frame" type="range" min="0" max="48" value="20" step="1">
+            <input id="timing" aria-label="Scene frame" type="range" min="0" max="48" value="23" step="1">
             <button id="next" aria-label="Next frame" type="button">›</button>
-            <output id="counter" for="timing">21 / 49</output>
+            <output id="counter" for="timing" aria-live="off">24 / 49</output>
           </figcaption>
+          <audio id="excerpt" preload="none" src="assets/trip.wav"></audio>
         </figure>
       </div>
     </section>
     <section class="wrap notes" id="studio" aria-labelledby="notes-title">
       <p class="eyebrow">Studio notes</p>
-      <h2 id="notes-title">A tune for two</h2>
+      <h2 id="notes-title">Who drew whom?</h2>
       <div class="plates">
         <article>
-          <a href="assets/whistle.jpg"><img src="assets/whistle.jpg" width="1920" height="1080" loading="lazy" alt="Pip whistles to the parcel across the pavement."></a>
-          <h3>The missing notes</h3>
-          <p>Pip slides up to each note. His partner lands squarely on pitch. For a few bars, they sound like they’ve rehearsed this.</p>
+          <a href="assets/reply.jpg"><img src="assets/reply.jpg" width="1920" height="1080" loading="lazy" alt="A very startled man listens to a blue speech balloon coming from the box."></a>
+          <h3>Excuse me?</h3>
+          <p>His first outburst gets an outburst back. The trouble starts when he apologizes. What kind of box has manners?</p>
         </article>
         <article>
-          <a href="assets/company.jpg"><img src="assets/company.jpg" width="1920" height="1080" loading="lazy" alt="In a daydream a tiny man stands on Pip’s white glove."></a>
-          <h3>A very small soloist</h3>
-          <p>What would you wear to sing from inside a parcel? In Pip’s imagination, the answer is obvious. You’d wear your best red beret.</p>
+          <a href="assets/sketch.jpg"><img src="assets/sketch.jpg" width="1920" height="1080" loading="lazy" alt="He draws a little person inside a box in blue pencil."></a>
+          <h3>His blue pencil</h3>
+          <p>He could have drawn anything on that blank sheet. Watch who puts the little man in the box.</p>
         </article>
         <article>
-          <a href="assets/biscuit.jpg"><img src="assets/biscuit.jpg" width="1920" height="1080" loading="lazy" alt="Two white gloves snap a chocolate chip biscuit in half."></a>
-          <h3>The break</h3>
-          <p>Each chocolate chip has its place. Follow the crooked edge of the biscuit and you can tell exactly what happens to Pip’s gift.</p>
+          <a href="assets/up.jpg"><img src="assets/up.jpg" width="1920" height="1080" loading="lazy" alt="A little pink figure balances on the top rung of a blue ladder."></a>
+          <h3>Somebody else’s ink</h3>
+          <p>Every reply comes back in pink. The ladder still leans at exactly the angle he drew it. Somebody’s been climbing.</p>
         </article>
       </div>
       <details>
         <summary>Read the story, including the ending</summary>
-        <p>Pip trips over a box. He grumbles, apologizes and walks away. The box does a pretty good impression of his apology. Then it finishes his tune. Pip imagines a little man in there, dressed just like him. He breaks a biscuit in two and posts half through the slot.</p>
-        <p>Crunch! Pip raises his half. Crunch! He hasn’t taken a bite. He tries a feint, then hides the biscuit behind his back. The crunches keep coming. He tears through the cardboard and finds a chattering language machine marked LLM. Perched on top is the piece he gave away. The two edges fit perfectly.</p>
-        <p>He tries their tune once more. The machine babbles. He flicks it off, sighs and whistles into the quiet. The view widens. Behind him is a mountain of boxes. The one at the very top sings the last two notes.</p>
+        <p>A man catches his toe on a carton. They exchange a few sharp words, then a few soft ones. A sheet of paper pops up. Could there be a little fellow inside? He draws one, along with a question mark.</p>
+        <p>The paper zips away. When it comes back, the fellow is waving. The man quickly draws him a ladder. There he is at the very top! The man drops his pencil, cups his hands and closes his eyes.</p>
+        <p>Something lands. It’s a picture of a successful landing. He looks under the paper, under his hand, even shakes the drawing upside down. He tears the carton open and finds a machine marked LLM printing happy endings as fast as it can.</p>
+        <p>He switches it off. One last happy ending lands on his nose. He blows it away with an enormous sigh of relief. His eyes stay closed as we pull back past a mountain of cartons. A fresh drawing springs up at the summit.</p>
       </details>
     </section>
   </main>
   <footer class="wrap">
     <div><strong>A cartoon by Derek Bredensteiner</strong><br>Made with Codex and ElevenLabs · 2026</div>
     <div class="links">
+      <a href="assets/the-other-half.mp4">Previous film · The Other Half</a>
       <a href="https://github.com/derekbreden/nobody-home">Production archive ↗</a>
       <a href="#film">Back to the film ↑</a>
     </div>

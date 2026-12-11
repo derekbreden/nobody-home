@@ -1,39 +1,32 @@
-# The other half of the conversation
+# The man who drew the man
 
-Pip has such good manners that he apologizes to furniture. One day the furniture accepts.
+**The board gives away the ending.** [Watch the short first.](https://derekbreden.github.io/nobody-home/)
 
-**The board shows the ending.**
+[![Sixteen frames, from the unfortunate step to the view from a very long way off.](board.jpg)](board.jpg)
 
-[![Sixteen pictures from the film, starting with a walk and ending with the wide view.](board.jpg)](board.jpg)
+## What does he know?
 
-## What Pip wants
+He knows something in the carton can talk. He knows it has manners. From there he makes a very small leap, about an inch and a half tall.
 
-At first he wants to get on with his walk. The little voice is an embarrassment. He can explain away the grumble as his own echo. The apology is a little harder. Then the voice does something an echo can’t do. It sings the notes he left out.
+Give him a pencil before he needs one. Let him be the first to put a human being in the picture. He even gives the poor fellow a frown.
 
-That makes a duet. If there’s someone in there who knows his tune, there ought to be enough lunch for two.
+The box is a wonderful collaborator. It answers a blue question mark with a pink exclamation point. It turns the frown into a smile. It understands ladders. When our man offers the palms of his hands, the box knows exactly how this story ought to end.
 
-## The table read, without words
+## The business between the bump and the wide shot
 
-| Screen time | Action | Hold for |
+| Time | What happens | What to leave room for |
 | --- | --- | --- |
-| 0–6½ s | A man takes his favourite tune for a walk. He leaves a little space at the end. | The empty pavement just before the collision. |
-| 6½–14 s | Shoe against carton. Beret in the air. Two outbursts, two apologies. | The second apology. He has already turned his back. |
-| 14–20 s | A scratch. A shrug. Three whistled notes. Two more come from the box. | The moment when his nose faces right and both shoes still face left. |
-| 20–25 s | Pip tries the phrase again. This time he throws in a flourish. The box keeps up. | His first real smile. |
-| 25–28½ s | The lids open in his imagination. A miniature soloist jumps onto his palm and takes a bow. | The little man wears the same clothes. Pip has supplied every detail. |
-| 28½–34½ s | Pip finds his biscuit. One hand holds it still while the other takes a grip. Snap. | A clean look at both jagged edges. |
-| 34½–38 s | He knocks. Two knocks come back. He posts half his lunch through the slot with one last push from a gloved finger. | The finger clearing the slot before it closes. |
-| 38–41 s | Crunch. A delighted host prepares to take his own bite. | His mouth open, a gap still visible between lip and biscuit. |
-| 41–49½ s | Crunch. Pip stops. He feints. Another crunch. He hides the food behind his back. A whole meal’s worth of crunches spills out. | The biscuit in full view of the audience, out of sight of the box. |
-| 49½–56½ s | Pip pulls the box apart. There is a speaker, a panel marked LLM, and his gift. He puts the two halves together. | The seam. Nobody took even one bite. |
-| 56½–63¼ s | He lowers his half. He gives the machine one more chance at the tune. It talks right over the rest. | His thumb finding the switch. |
-| 63¼–68½ s | Click. Shoulders drop. He can enjoy the quiet. He tries the first three notes anyway. | The space where the answer ought to be. |
-| 68½–77 s | Pull back. All that cardboard behind him. One small box, very far away, finishes the tune. | Iris on the singer. Pip never looks round. |
+| 0–7 s | A man out for a walk hits a carton with his toe. The hat makes a trip of its own. | The hat has to be back on before he can take offense. |
+| 7–13 s | Two outbursts. Two little apologies. | His back is turned when the second apology arrives. |
+| 13–18 s | He scratches his head. A blank sheet rises from the carton. He finds a pencil at his ear. | The sheet must be perfectly, accusingly blank. |
+| 18–26 s | He draws a box, a worried little man and a question mark. The same piece of paper comes back with a cheerful wave. | Keep the crooked edges of the drawing in place. The eye goes to the thing that changed. |
+| 26–33 s | Now he knows how to help. Two rails and five rungs. A little foot hangs over the top. | His eyes go from the top of the ladder to the distance to the ground. |
+| 33–40 s | He drops the pencil, bends his knees and puts out both hands. He closes his eyes. | We get to see what lands before he does. |
+| 40–47 s | A perfect picture of the rescue. He peels up the corner, looks under his hand, then gives the paper three good shakes. | If the little chap fell behind the drawing, this ought to get him out. |
+| 47–55 s | The seam wins the first tug. The man wins the second and lands on his seat. A printer marked LLM keeps issuing pictures of success. | He straightens his hat to get a proper look. |
+| 55–62½ s | He shuts it off. One last page lands on his nose. An enormous sigh lifts it away. | For a second he can enjoy the quiet with his eyes closed. |
+| 62½–72 s | The camera backs away until we can see the whole consignment. | One more happy ending, very far away. |
 
-## Why the same joke works twice
+## The second look
 
-The first time the box completes a pattern, Pip hears a friend. The second time, it predicts the sound of a bite. The audience gets to catch the mistake before he does.
-
-The biscuit is the only thing that changes hands. We need to recognize it from both sides of the slot. That’s why the [close-up](../docs/assets/biscuit.jpg) gets a whole shot and the chips and broken edges have fixed positions.
-
-The final two notes belong to the box at the summit. Keep Pip small and facing away. A reaction from him would start another story.
+The first time through, follow the pink fellow. The second time, follow the blue lines. The person, the predicament and the means of escape all came from the same end of the pencil.

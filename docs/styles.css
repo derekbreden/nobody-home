@@ -1,9 +1,9 @@
 :root {
-  --paper: #fff4d9;
-  --ink: #182934;
-  --teal: #125f65;
-  --hot: #e34429;
-  --gold: #ffb83d;
+  --paper: #fff8eb;
+  --ink: #282031;
+  --blue: #164b9f;
+  --hot: #eb6aa3;
+  --gold: #ffcc62;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   color: var(--ink);
   background-color: var(--paper);
@@ -14,14 +14,14 @@
 * { box-sizing: border-box }
 body { margin: 0 }
 a { color: inherit; text-underline-offset: .23em }
-a:hover { color: #a12c22 }
+a:hover { color: #1a4fa5 }
 a, button { -webkit-tap-highlight-color: transparent }
 button { color: inherit; font: inherit; cursor: pointer }
 [hidden] { display: none !important }
 :focus-visible { outline: 4px solid #2386b7; outline-offset: 5px }
 h1,h2,h3,p,figure { margin: 0 }
 .sr { overflow: hidden; position: absolute; height: 1px; width: 1px; clip-path: inset(50%) }
-.wrap { width: min(89vw, 1152px, max(825px, 135svh)); margin-inline: auto }
+.wrap { width: min(89vw, 1152px, max(825px, 133svh)); margin-inline: auto }
 header,nav,.brand,.billing,.download,footer,.links { display: flex; align-items: center }
 header,footer,.billing { justify-content: space-between; gap: 1em }
 header { padding-block: 1.23rem 1.16rem }
@@ -35,8 +35,8 @@ nav a:hover,.download:hover { text-decoration: underline }
   aspect-ratio: 16 / 9;
   border: 3px solid var(--ink);
   background: var(--ink);
-  box-shadow: 6px 7px var(--ink);
-  border-radius: 5px;
+  box-shadow: 5px 6px var(--ink);
+  border-radius: 3px;
   overflow: hidden;
   container-type: inline-size;
 }
@@ -52,8 +52,8 @@ video { display: block; width: 100%; height: 100%; object-fit: contain }
 .watch:focus-visible { outline-offset: -7px }
 .ticket {
   position: absolute;
-  left: 7.9%;
-  bottom: 11.7%;
+  left: 8.1%;
+  bottom: 8.1%;
   display: flex;
   align-items: center;
   gap: .53em;
@@ -69,7 +69,7 @@ video { display: block; width: 100%; height: 100%; object-fit: contain }
   transition: transform 140ms, box-shadow 140ms;
 }
 .ticket svg { width: 1.05em; fill: var(--gold) }
-.ticket small { margin-left: .32em; padding-left: .85em; border-left: 1px solid #fff4d988;
+.ticket small { margin-left: .32em; padding-left: .85em; border-left: 1px solid #fff8eb88;
   color: var(--paper); font-size: .69em; font-variant-numeric: tabular-nums; letter-spacing: .02em; font-weight: 600 }
 .watch:hover .ticket,.watch:focus-visible .ticket { transform: translate(-2px,-3px); box-shadow: .23em .32em var(--hot) }
 .watch:active .ticket { transform: translate(2px,3px); box-shadow: none }
@@ -77,16 +77,16 @@ video { display: block; width: 100%; height: 100%; object-fit: contain }
 .billing p { max-width: 41em; font: italic clamp(19px,2vw,27px)/1.34 var(--serif); letter-spacing: -.02em }
 .download { gap: .55em; white-space: nowrap; font-size: .88rem; font-weight: 700 }
 .download svg { width: 1.28em; height: 1.28em }
-#flipbook { background: var(--teal); color: var(--paper); border-block: 3px solid var(--ink) }
+#flipbook { background: var(--blue); color: var(--paper); border-block: 3px solid var(--ink) }
 .book { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; align-items: center; padding-block: clamp(2.6rem,6vw,5.2rem) }
-.eyebrow { text-transform: uppercase; font-weight: 800; font-size: .78rem; letter-spacing: .13em; color: #ab3021 }
+.eyebrow { text-transform: uppercase; font-weight: 800; font-size: .78rem; letter-spacing: .13em; color: #af1856 }
 .book .eyebrow { color: var(--gold) }
-h2 { font: 800 clamp(39px,4.95vw,72px)/1 var(--serif); letter-spacing: -.055em; margin-block: .22em .43em }
+h2 { font: 800 clamp(39px,4.95vw,72px)/1 var(--serif); letter-spacing: -.05em; margin-block: .22em .43em }
 .book p:not(.eyebrow) { max-width: 33ch; font-size: clamp(17px,1.55vw,21px) }
 .book .hint { margin-top: 1.1em; opacity: .9 }
 .cel { position: relative; aspect-ratio: 16/9; overflow: hidden; outline: 3px solid var(--ink); border-radius: 3px; background-color: #fac785 }
-.cel img { display: block; width: 700%; height: 700%; transform: translate(-85.7142857%,-28.5714286%); pointer-events: none }
-figcaption { display: flex; margin-top: 1.24rem; align-items: center; gap: 1em }
+.cel img { display: block; width: 700%; height: 700%; transform: translate(-28.5714286%,-42.8571429%); pointer-events: none }
+figcaption { display: flex; margin-top: 1.24rem; align-items: center; gap: .7em }
 figcaption button {
   display: grid;
   place-content: center;
@@ -106,11 +106,22 @@ output { font: bold .91rem ui-monospace, monospace; white-space: nowrap }
 .plates img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 3px }
 .plates a { display: block }
 h3 { font: bold clamp(24px,2.2vw,32px)/1.2 var(--serif); letter-spacing: -.03em; margin: .83em 0 .29em }
-details { margin-top: 2.7rem; border-block: 1px solid #18293477; padding: 1.04rem 0 }
+details { margin-top: 2.7rem; border-block: 1px solid #28203177; padding: 1.04rem 0 }
 summary { font-weight: 650; cursor: pointer }
 details p { max-width: 70ch; margin: .9rem 0 0 }
 footer { padding-bottom: 3rem; font-size: .88rem; line-height: 1.78 }
 .links { font-size: inherit }
+.scenes { display: flex; flex-wrap: wrap; gap: .46rem; margin-bottom: 1rem }
+.scenes button {
+  padding: .36rem .87rem; font-size:.91rem; font-weight: 700;
+  border: 1.5px solid var(--paper); background: transparent; border-radius: 4rem;
+}
+.scenes button[aria-pressed=true],.scenes button:hover { color: var(--ink); background: var(--paper) }
+#listen { font: bold 1rem/1 system-ui,sans-serif; background: var(--gold) }
+#listen:hover { background: var(--paper) }
+.book :focus-visible { outline-color: var(--gold) }
+#note { min-height: 4.5em }
+.links { flex-wrap: wrap; justify-content: flex-end; gap:.55rem 1.55rem }
 @media (max-width: 760px) {
   .wrap { width: 92vw }
   header { padding-block: 1.12rem }
@@ -123,8 +134,9 @@ footer { padding-bottom: 3rem; font-size: .88rem; line-height: 1.78 }
   .book .hint { margin-top: .5em }
   .ticket { font-size: clamp(14px,3vw,18px); left: 6%; bottom: 8%; padding: .48em .76em .51em .65em }
   .frame { border-width: 2px; box-shadow: 3px 4px var(--ink) }
-  .links { flex-wrap: wrap; column-gap: 1.5rem }
-  figcaption { gap: .76em }
+  .links { justify-content: flex-start }
+  #note { min-height: 0 }
+  figcaption { gap: .45em }
 }
 @media (max-width: 465px) {
   :root { font-size: 16px }
